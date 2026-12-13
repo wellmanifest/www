@@ -460,7 +460,7 @@ sort($allAvailableOrgs);
     </div>
 
     <!-- Organizacja Switcher Dropdown -->
-    <div style="display:flex; align-items:center; gap:0.5rem;">
+    <form method="get" style="display:flex; align-items:center; gap:0.5rem; margin:0;" onsubmit="return false;">
       <span style="font-size:0.85rem; color:var(--text-muted);"><i class="fas fa-sitemap"></i> Organizacja:</span>
       <select class="org-selector-select" onchange="location.href='?org=' + this.value">
         <?php foreach ($allAvailableOrgs as $org): ?>
@@ -469,13 +469,13 @@ sort($allAvailableOrgs);
           </option>
         <?php endforeach; ?>
       </select>
-    </div>
+    </form>
 
     <!-- Live Search Box -->
-    <div class="search-box">
+    <form class="search-box" onsubmit="return false;">
       <i class="fas fa-search search-icon"></i>
       <input type="text" id="search-input" class="search-input" placeholder="Szukaj projektu, zadania lub tagu... (Ctrl + K)">
-    </div>
+    </form>
 
     <!-- GitHub Daily Cache Status Widget -->
     <div class="cache-status-widget">
