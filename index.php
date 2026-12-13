@@ -66,6 +66,7 @@ if ($selectedOrg === $parentDirName) {
 if (!is_dir($orgPath)) {
     $orgPath = $currentDir;
 }
+$localOrgRoot = is_dir($orgPath) && realpath($orgPath) !== realpath($currentDir);
 
 $cacheFile = $currentDir . '/cache_' . $selectedOrg . '.json';
 
@@ -74,9 +75,6 @@ $isCli = (php_sapi_name() === 'cli');
 $isExport = $isCli || (isset($_GET['export']) && $_GET['export'] == '1') || (isset($argv[1]) && in_array($argv[1], ['--export', 'export', '-e', 'build']));
 
 if ($isExport) {
-    if (file_exists($cacheFile)) {
-        @unlink($cacheFile);
-    }
     ob_start();
 }
 
@@ -93,9 +91,11 @@ if (isset($_GET['api'])) {
     }
 }
 
-function httpGetJson($url) {
+function httpGetText($url, $accept = 'text/plain') {
     $token = getenv('GITHUB_TOKEN');
     $userAgent = 'WebOrg-PHP-AutoDiscovery/1.0';
+    $headers = ["Accept: {$accept}"];
+    $apiRequest = strpos($url, 'https://api.github.com/') === 0;
 
     if (function_exists('curl_init')) {
         $ch = curl_init();
@@ -104,32 +104,26 @@ function httpGetJson($url) {
         curl_setopt($ch, CURLOPT_USERAGENT, $userAgent);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-        curl_setopt($ch, CURLOPT_TIMEOUT, 15);
-        $headers = [];
-        if ($token) {
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+        if ($token && $apiRequest) {
             $headers[] = "Authorization: token {$token}";
         }
-        if (!empty($headers)) {
-            curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-        }
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         $res = curl_exec($ch);
+        $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
-        if ($res) {
-            $data = json_decode($res, true);
-            if (is_array($data)) return $data;
+        if ($res !== false && $status >= 200 && $status < 300) {
+            return $res;
         }
     }
 
-    $headerStr = "User-Agent: {$userAgent}\r\n";
-    if ($token) {
-        $headerStr .= "Authorization: token {$token}\r\n";
-    }
+    $headerStr = implode("\r\n", $headers) . "\r\n";
     $opts = [
         "http" => [
             "method" => "GET",
             "header" => $headerStr,
             "ignore_errors" => true,
-            "timeout" => 15
+            "timeout" => 10
         ],
         "ssl" => [
             "verify_peer" => false,
@@ -137,29 +131,105 @@ function httpGetJson($url) {
         ]
     ];
     $context = stream_context_create($opts);
-    $json = @file_get_contents($url, false, $context);
-    if ($json) {
-        $data = json_decode($json, true);
-        if (is_array($data)) return $data;
-    }
-    return null;
+    $res = @file_get_contents($url, false, $context);
+    return $res === false ? null : $res;
+}
+
+function httpGetJson($url) {
+    $res = httpGetText($url, 'application/vnd.github+json');
+    if ($res === null) return null;
+    $data = json_decode($res, true);
+    return is_array($data) ? $data : null;
+}
+
+function githubApiBase() {
+    return rtrim(getenv('WEBORG_GITHUB_API_BASE') ?: 'https://api.github.com', '/');
+}
+
+function githubRawBase() {
+    return rtrim(getenv('WEBORG_GITHUB_RAW_BASE') ?: 'https://raw.githubusercontent.com', '/');
 }
 
 function fetchGitHubOrgRepos($orgName) {
-    $data = httpGetJson("https://api.github.com/orgs/{$orgName}/repos?per_page=100");
-    if (is_array($data) && !isset($data['message']) && count($data) > 1) {
-        return $data;
+    $all = [];
+    $apiBase = githubApiBase();
+    for ($page = 1; $page <= 10; $page++) {
+        $data = httpGetJson("{$apiBase}/orgs/{$orgName}/repos?per_page=100&page={$page}");
+        if (!is_array($data) || isset($data['message'])) {
+            break;
+        }
+        $all = array_merge($all, $data);
+        if (count($data) < 100) {
+            return $all;
+        }
     }
-    $dataUser = httpGetJson("https://api.github.com/users/{$orgName}/repos?per_page=100");
+    if (!empty($all)) {
+        return $all;
+    }
+    $dataUser = httpGetJson("{$apiBase}/users/{$orgName}/repos?per_page=100");
     if (is_array($dataUser) && !isset($dataUser['message']) && count($dataUser) > 0) {
         return $dataUser;
     }
-    return is_array($data) && !isset($data['message']) ? $data : [];
+    return [];
+}
+
+function fetchGitHubReadme($orgName, $repo) {
+    $name = $repo['name'] ?? '';
+    $branch = $repo['default_branch'] ?? 'main';
+    if (!$name || $name === 'www' || !$branch) {
+        return '';
+    }
+    $base = githubRawBase() . "/{$orgName}/{$name}/{$branch}/";
+    foreach (['README.md', 'README.rst'] as $file) {
+        $content = httpGetText($base . $file);
+        if (is_string($content) && trim($content) !== '' && strpos($content, '404: Not Found') === false) {
+            return $content;
+        }
+    }
+    return '';
+}
+
+function projectTags($orgName, $projectId, $topics = []) {
+    $tags = [$orgName, 'module'];
+    foreach ((array)$topics as $topic) {
+        $topic = strtolower(trim((string)$topic));
+        $topic = preg_replace('/[^a-z0-9-]+/', '-', $topic);
+        $topic = trim($topic, '-');
+        if ($topic !== '') $tags[] = $topic;
+    }
+    if (preg_match('/(connector|adapter|link)/i', $projectId)) $tags[] = 'connector';
+    if (preg_match('/(nlp|llm|ai|agent|model|prompt)/i', $projectId)) $tags[] = 'ai';
+    if (preg_match('/(dsl|grammar|schema|parser|query)/i', $projectId)) $tags[] = 'dsl';
+    if (preg_match('/(uri|url|route)/i', $projectId)) $tags[] = 'uri';
+    if (preg_match('/(stream|event|queue)/i', $projectId)) $tags[] = 'stream';
+    if (preg_match('/(lifecycle|state)/i', $projectId)) $tags[] = 'lifecycle';
+    if (preg_match('/(sec|auth|guard|identity)/i', $projectId)) $tags[] = 'security';
+    return array_values(array_unique($tags));
+}
+
+function projectCategory($projectId, $topics = []) {
+    $text = strtolower($projectId . ' ' . implode(' ', (array)$topics));
+    if (preg_match('/(lifecycle|governance|policy|standard|contract|ssot|audit|compliance|authority|semver)/', $text)) {
+        return 'Standardy & Governance';
+    }
+    if (preg_match('/(llm|ai|nlp|agent|model|prompt|chat|voice|speech)/', $text)) {
+        return 'AI & Agenci';
+    }
+    if (preg_match('/(web|www|gui|portal|ui|menu|brand|page|html|css)/', $text)) {
+        return 'Web & UI';
+    }
+    if (preg_match('/(dsl|schema|parser|grammar|query|oql|sql|data|store|jsonl)/', $text)) {
+        return 'DSL & Dane';
+    }
+    if (preg_match('/(runtime|service|server|platform|fleet|device|iot|connector|deploy|infra)/', $text)) {
+        return 'Runtime & Usługi';
+    }
+    return 'Moduły & Usługi';
 }
 
 // --- FUNKCJA AUTOMATYCZNEGO ODKRYWANIA REPOZYTORIÓW I CACHE ---
-function getOrGenerateProjectsCache($orgName, $orgPath, $cacheFile) {
-    if (file_exists($cacheFile)) {
+function getOrGenerateProjectsCache($orgName, $orgPath, $cacheFile, $localOrgRoot = true, $forceRefresh = false) {
+    if (!$forceRefresh && file_exists($cacheFile)) {
         $age = time() - filemtime($cacheFile);
         if ($age < CACHE_TTL) {
             $json = file_get_contents($cacheFile);
@@ -170,9 +240,11 @@ function getOrGenerateProjectsCache($orgName, $orgPath, $cacheFile) {
         }
     }
 
-    // Automatyczne skanowanie katalogu organizacji
+    // Automatyczne skanowanie katalogu organizacji. W samodzielnym
+    // checkoutcie (np. GitHub Actions) $orgPath jest katalogiem www, więc
+    // musimy użyć GitHub API zamiast własnych podkatalogów strony.
     $subdirs = [];
-    if (is_dir($orgPath)) {
+    if ($localOrgRoot && is_dir($orgPath)) {
         $scan = scandir($orgPath);
         foreach ($scan as $item) {
             if ($item === '.' || $item === '..' || $item === 'www' || strpos($item, '.') === 0) continue;
@@ -195,7 +267,10 @@ function getOrGenerateProjectsCache($orgName, $orgPath, $cacheFile) {
                 'issues' => $repo['open_issues_count'] ?? 0,
                 'language' => $repo['language'] ?? 'Python',
                 'description' => $repo['description'] ?? '',
-                'html_url' => $repo['html_url'] ?? "https://github.com/$orgName/{$repo['name']}"
+                'html_url' => $repo['html_url'] ?? "https://github.com/$orgName/{$repo['name']}",
+                'topics' => $repo['topics'] ?? [],
+                'archived' => $repo['archived'] ?? false,
+                'default_branch' => $repo['default_branch'] ?? 'main'
             ];
         }
     }
@@ -220,28 +295,21 @@ function getOrGenerateProjectsCache($orgName, $orgPath, $cacheFile) {
                 $desc = "Moduł $projId — komponent wykonawczy i automatyzacyjny w ekosystemie $orgName.";
             }
 
-            $tags = [$orgName, 'module'];
-            if (preg_match('/(connector|adapter|link)/i', $projId)) $tags[] = 'connector';
-            if (preg_match('/(nlp|llm|ai|agent)/i', $projId)) $tags[] = 'ai';
-            if (preg_match('/(dsl|grammar|schema|parser)/i', $projId)) $tags[] = 'dsl';
-            if (preg_match('/(uri|url|route)/i', $projId)) $tags[] = 'uri';
-            if (preg_match('/(stream|event|queue)/i', $projId)) $tags[] = 'stream';
-            if (preg_match('/(lifecycle|state)/i', $projId)) $tags[] = 'lifecycle';
-            if (preg_match('/(sec|auth|guard|identity)/i', $projId)) $tags[] = 'security';
-
             $ghData = $ghStatsMap[$projId] ?? [];
             $realStars = $ghData['stars'] ?? 0;
             $realForks = $ghData['forks'] ?? 0;
             $realIssues = $ghData['issues'] ?? 0;
             $realLang = $ghData['language'] ?? (preg_match('/(ts|js|web)/i', $projId) ? 'TypeScript' : 'Python');
+            $topics = $ghData['topics'] ?? [];
+            $tags = projectTags($orgName, $projId, $topics);
 
             $projects[$projId] = [
                 'id' => $projId,
                 'name' => (strlen($title) < 45) ? $title : $projId,
                 'task' => $desc,
-                'category' => 'Moduły & Usługi',
-                'tags' => array_values(array_unique($tags)),
-                'status' => 'Aktywny Moduł',
+                'category' => projectCategory($projId, $topics),
+                'tags' => $tags,
+                'status' => !empty($ghData['archived']) ? 'Archiwum' : 'Aktywny Moduł',
                 'stars' => $realStars,
                 'forks' => $realForks,
                 'issues' => $realIssues,
@@ -257,27 +325,27 @@ function getOrGenerateProjectsCache($orgName, $orgPath, $cacheFile) {
         // Fallback do GitHub REST API jeśli brak lokalnych subkatalogów
         foreach ($apiRepos as $repo) {
             $projId = $repo['name'] ?? '';
-            if (!$projId || $projId === 'www') continue;
+            if (!$projId || in_array($projId, ['www', '.github'], true)) continue;
 
-            $desc = $repo['description'] ?? "Moduł $projId w ekosystemie $orgName.";
-            $tags = [$orgName, 'module'];
-            if (preg_match('/(connector|adapter|link)/i', $projId)) $tags[] = 'connector';
-            if (preg_match('/(nlp|llm|ai|agent)/i', $projId)) $tags[] = 'ai';
-            if (preg_match('/(dsl|grammar|schema|parser)/i', $projId)) $tags[] = 'dsl';
+            $desc = trim($repo['description'] ?? '');
+            if (!$desc) $desc = "Moduł $projId w ekosystemie $orgName.";
+            $topics = $repo['topics'] ?? [];
+            $tags = projectTags($orgName, $projId, $topics);
+            $readme = fetchGitHubReadme($orgName, $repo);
 
             $projects[$projId] = [
                 'id' => $projId,
                 'name' => $projId,
                 'task' => $desc,
-                'category' => 'Moduły & Usługi',
-                'tags' => array_values(array_unique($tags)),
-                'status' => 'Aktywny Moduł',
+                'category' => projectCategory($projId, $topics),
+                'tags' => $tags,
+                'status' => !empty($repo['archived']) ? 'Archiwum' : 'Aktywny Moduł',
                 'stars' => $repo['stargazers_count'] ?? 0,
                 'forks' => $repo['forks_count'] ?? 0,
                 'issues' => $repo['open_issues_count'] ?? 0,
                 'language' => $repo['language'] ?? 'Python',
                 'owner' => $orgName,
-                'readme' => "# $projId\n\n$desc\n\n[Kod na GitHub]({$repo['html_url']})",
+                'readme' => $readme ?: "# $projId\n\n$desc\n\n[Kod na GitHub]({$repo['html_url']})",
                 'github_url' => $repo['html_url'] ?? "https://github.com/$orgName/$projId",
                 'dependencies' => [],
                 'used_by' => []
@@ -285,12 +353,16 @@ function getOrGenerateProjectsCache($orgName, $orgPath, $cacheFile) {
         }
     }
 
-    // Wykrywanie relacji zależności
+    // Wykrywanie relacji zależności. Dopasowujemy jawny identyfikator
+    // wellmanifest/<repo>, aby nazwy ogólne (docs, project, agent) nie
+    // tworzyły fałszywych krawędzi grafu.
     foreach ($projects as $pId => &$pData) {
         $deps = [];
-        $textLower = mb_strtolower($pData['readme']);
+        $text = $pData['readme'];
         foreach ($projects as $otherId => $otherData) {
-            if ($otherId !== $pId && strpos($textLower, mb_strtolower($otherId)) !== false) {
+            if ($otherId === $pId) continue;
+            $pattern = '/(?<![a-z0-9_-])wellmanifest\/' . preg_quote($otherId, '/') . '(?![a-z0-9_-])/i';
+            if (preg_match($pattern, $text)) {
                 $deps[] = $otherId;
             }
         }
@@ -306,6 +378,15 @@ function getOrGenerateProjectsCache($orgName, $orgPath, $cacheFile) {
             }
         }
     }
+    ksort($projects, SORT_STRING);
+
+    if (empty($projects)) {
+        if (file_exists($cacheFile)) {
+            $fallback = json_decode(file_get_contents($cacheFile), true);
+            if ($fallback && !empty($fallback['projects'])) return $fallback;
+        }
+        return null;
+    }
 
     $cacheData = [
         'version' => '1.0.0',
@@ -320,7 +401,12 @@ function getOrGenerateProjectsCache($orgName, $orgPath, $cacheFile) {
     return $cacheData;
 }
 
-$cacheData = getOrGenerateProjectsCache($selectedOrg, $orgPath, $cacheFile);
+$cacheData = getOrGenerateProjectsCache($selectedOrg, $orgPath, $cacheFile, $localOrgRoot, $isExport);
+if (!$cacheData) {
+    http_response_code(503);
+    echo 'Framework data is unavailable';
+    exit;
+}
 
 // Zawsze udostępniaj pełną listę zdefiniowanych, aktywnych serwisów WWW
 $allAvailableOrgs = [
@@ -590,7 +676,7 @@ sort($allAvailableOrgs);
 
   <!-- Embedded Client Logic -->
   <script>
-    const SERVER_DATA = <?php echo json_encode($cacheData, JSON_UNESCAPED_UNICODE); ?>;
+    const SERVER_DATA = <?php echo json_encode($cacheData, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
 
     let appState = {
       projects: SERVER_DATA.projects || {},
