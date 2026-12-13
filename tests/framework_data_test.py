@@ -108,6 +108,8 @@ class FrameworkDataExportTest(unittest.TestCase):
         _Handler.repos = [_repo(index) for index in range(103)] + [
             {**_repo(103), "name": "www"},
             {**_repo(104), "name": ".github"},
+            {**_repo(105), "name": "private-incubator", "private": True},
+            {**_repo(106), "name": "private-mcp", "private": True},
         ]
         _Handler.requests = []
         self.server = _server()
@@ -139,14 +141,33 @@ class FrameworkDataExportTest(unittest.TestCase):
         self.assertEqual(103, len(projects))
         self.assertNotIn("www", projects)
         self.assertNotIn(".github", projects)
+        self.assertNotIn("private-incubator", projects)
+        self.assertNotIn("private-mcp", projects)
         self.assertIn("repo-000", projects)
         self.assertIn("repo-102", projects)
         self.assertEqual(["repo-000"], projects["repo-001"]["dependencies"])
         self.assertTrue(any("page=2" in path for path in _Handler.requests))
+        self.assertFalse(any("/private-" in path for path in _Handler.requests))
         raw_data = html[html.index("const SERVER_DATA = ") :]
         raw_data = raw_data[: raw_data.index(";")]
         self.assertNotIn("</script>", raw_data)
         self.assertIn("repo-000", projects["repo-001"]["readme"])
+
+    def test_committed_index_is_public_and_framework_complete(self) -> None:
+        html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
+        data = _embedded_data(html)
+        projects = data["projects"]
+        self.assertGreaterEqual(len(projects), 80)
+        self.assertEqual(len(projects), data["total_projects"])
+        for required in ("new-project", "dsl", "portal", "worktrees"):
+            self.assertIn(required, projects)
+        for forbidden in ("www", ".github", "incubator", "mcp"):
+            self.assertNotIn(forbidden, projects)
+        for project in projects.values():
+            self.assertNotIn(project["id"], project["dependencies"])
+        raw_data = html[html.index("const SERVER_DATA = ") :]
+        raw_data = raw_data[: raw_data.index(";")]
+        self.assertNotIn("</script>", raw_data)
 
 
 if __name__ == "__main__":
