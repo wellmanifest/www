@@ -270,6 +270,7 @@ function getOrGenerateProjectsCache($orgName, $orgPath, $cacheFile, $localOrgRoo
                 'html_url' => $repo['html_url'] ?? "https://github.com/$orgName/{$repo['name']}",
                 'topics' => $repo['topics'] ?? [],
                 'archived' => $repo['archived'] ?? false,
+                'private' => $repo['private'] ?? false,
                 'default_branch' => $repo['default_branch'] ?? 'main'
             ];
         }
@@ -277,6 +278,8 @@ function getOrGenerateProjectsCache($orgName, $orgPath, $cacheFile, $localOrgRoo
 
     if (!empty($subdirs)) {
         foreach ($subdirs as $projId) {
+            $ghData = $ghStatsMap[$projId] ?? [];
+            if (!empty($ghData['private'])) continue;
             $projPath = $orgPath . '/' . $projId;
             $readmeFile = $projPath . '/README.md';
             $readmeContent = file_exists($readmeFile) ? file_get_contents($readmeFile) : '';
@@ -295,7 +298,6 @@ function getOrGenerateProjectsCache($orgName, $orgPath, $cacheFile, $localOrgRoo
                 $desc = "Moduł $projId — komponent wykonawczy i automatyzacyjny w ekosystemie $orgName.";
             }
 
-            $ghData = $ghStatsMap[$projId] ?? [];
             $realStars = $ghData['stars'] ?? 0;
             $realForks = $ghData['forks'] ?? 0;
             $realIssues = $ghData['issues'] ?? 0;
@@ -326,6 +328,7 @@ function getOrGenerateProjectsCache($orgName, $orgPath, $cacheFile, $localOrgRoo
         foreach ($apiRepos as $repo) {
             $projId = $repo['name'] ?? '';
             if (!$projId || in_array($projId, ['www', '.github'], true)) continue;
+            if (!empty($repo['private'])) continue;
 
             $desc = trim($repo['description'] ?? '');
             if (!$desc) $desc = "Moduł $projId w ekosystemie $orgName.";
