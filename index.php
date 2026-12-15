@@ -469,7 +469,7 @@ sort($allAvailableOrgs);
     .gradient-text { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     a { color: var(--accent-cyan); text-decoration: none; }
     
-    .navbar { position: sticky; top: 0; z-index: 100; background: var(--glass-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--glass-border); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .navbar { position: sticky; top: 0; z-index: 100; background: var(--glass-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--glass-border); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 1.5rem; }
     .nav-brand { display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; }
     .brand-icon { width: 38px; height: 38px; background: var(--gradient-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; }
     
@@ -478,8 +478,9 @@ sort($allAvailableOrgs);
     .search-input { width: 100%; padding: 0.65rem 1rem 0.65rem 2.6rem; background: rgba(15, 23, 42, 0.7); border: 1px solid var(--glass-border); border-radius: 30px; color: #fff; outline: none; }
     .search-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
     
-    .cache-status-widget { display: flex; align-items: center; gap: 0.6rem; background: rgba(30, 41, 59, 0.6); border: 1px solid var(--glass-border); padding: 0.4rem 0.9rem; border-radius: 30px; font-size: 0.82rem; }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; }
+    .cache-status-widget { display: flex; align-items: center; gap: 0.6rem; background: rgba(30, 41, 59, 0.6); border: 1px solid var(--glass-border); padding: 0.4rem 0.9rem; border-radius: 30px; font-size: 0.82rem; max-width: 100%; overflow: hidden; }
+    .cache-status-widget span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .status-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; }
 
     .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; border-radius: 30px; font-weight: 600; font-size: 0.88rem; cursor: pointer; border: none; }
     .btn-primary { background: var(--gradient-primary); color: #fff; }
@@ -507,7 +508,25 @@ sort($allAvailableOrgs);
     .tag-pill.active { background: var(--gradient-primary); color: #fff; border-color: transparent; }
     .tag-count { background: rgba(0, 0, 0, 0.25); padding: 0.1rem 0.4rem; border-radius: 10px; font-size: 0.75rem; margin-left: 0.3rem; }
 
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1.5rem; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 1.5rem; }
+
+    @media (max-width: 720px) {
+      .container { padding: 1rem; }
+      .navbar { padding: 0.75rem 1rem; }
+      .nav-brand { font-size: 1.15rem; }
+      .org-switcher { flex: 1 1 100%; justify-content: space-between; }
+      .org-selector-select { flex: 1; min-width: 0; }
+      .search-box { flex: 1 1 100%; max-width: none; order: 4; }
+      .cache-status-widget { order: 3; }
+      .hero-card { padding: 1.5rem; }
+      .hero-title { font-size: 2rem; }
+      .hero-desc { font-size: 1rem; }
+      .view-switcher { max-width: 100%; overflow-x: auto; }
+      .view-btn { flex: 0 0 auto; padding: 0.5rem 0.9rem; }
+      .modal-window { width: 100%; max-width: 100%; }
+      .modal-tabs { overflow-x: auto; flex-wrap: nowrap; }
+      .modal-header, .modal-body { padding: 1rem; }
+    }
     .project-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--border-radius-lg); padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.3s ease; position: relative; overflow: hidden; }
     .project-card:hover { border-color: var(--accent-indigo); transform: translateY(-4px); }
     .project-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--accent-indigo); }
@@ -549,7 +568,7 @@ sort($allAvailableOrgs);
     </div>
 
     <!-- Organizacja Switcher Dropdown -->
-    <form method="get" style="display:flex; align-items:center; gap:0.5rem; margin:0;" onsubmit="return false;">
+    <form method="get" class="org-switcher" style="display:flex; align-items:center; gap:0.5rem; margin:0;" onsubmit="return false;">
       <span style="font-size:0.85rem; color:var(--text-muted);"><i class="fas fa-sitemap"></i> Organizacja:</span>
       <select class="org-selector-select" onchange="location.href='?org=' + this.value">
         <?php foreach ($allAvailableOrgs as $org): ?>
