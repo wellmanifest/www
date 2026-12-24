@@ -21,10 +21,22 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "schemas/index.json"
 HOST = "https://wellmanifest.com/"
 # Public repositories only: everything listed here becomes a public page.
-REPOSITORIES = ("dsl", "new-project", "semver", "uriprocess")
+# `new-project` is last because it vendors schemas of other repositories. `wellman` only
+# bundles copies that can lag behind their owner, so it is not listed.
+REPOSITORIES = (
+    "anonym", "authority-lifecycle", "autonomy", "cache", "code-dsl", "data-plane", "dsl",
+    "gui", "hostguard", "how-to-use-subactor", "legal-lifecycle", "llm", "llm-account-tool",
+    "loop", "merge", "nl-api-llm", "nl-uri-dsl-llm", "nohardcode", "pcb", "performance",
+    "polycell", "portal", "priority", "product-lifecycle", "project-ssot", "repair-lifecycle",
+    "report", "sch", "semver", "session-recovery", "sorust", "ssot", "streamline", "test-poa",
+    "ticket-lifecycle", "triz", "twin-lifecycle", "uriprocess", "validation-attestation",
+    "webpage", "new-project",
+)
+# Top-level folders that hold nothing but published schemas (`schemas` also has site files).
+FOLDERS = ("schemas", "new-project", "uriprocess", "llm", "anonym")
 # Installed governance files and bundled copies are published from their owner.
 COPIES = re.compile(r"(^|/)(\.governance|_bundled)/")
-ROUTE = re.compile(r"(schemas|new-project|uriprocess)(/[A-Za-z0-9][A-Za-z0-9._-]*)+")
+ROUTE = re.compile(rf"({'|'.join(FOLDERS)})(/[A-Za-z0-9][A-Za-z0-9._-]*)+")
 
 
 def route_of(schema_id: str) -> str:
@@ -55,7 +67,9 @@ def collect(source_root: Path) -> tuple[list[dict], dict[str, bytes]]:
                 continue
             route = route_of(schema_id)
             if route in contents:
-                raise ValueError(f"two sources for {schema_id}")
+                if contents[route] == content:
+                    continue  # a vendored copy; the first repository owns the address
+                raise ValueError(f"two different sources for {schema_id}")
             contents[route] = content
             entries.append({
                 "id": schema_id,

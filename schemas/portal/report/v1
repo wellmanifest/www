@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.com/schemas/portal/report/v1",
+  "title": "Wellmanifest portal report projection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "reportId",
+    "scope",
+    "generatedAt",
+    "observations",
+    "proposals",
+    "grants",
+    "executions",
+    "receipts"
+  ],
+  "properties": {
+    "schema": {
+      "const": "wellmanifest.portal/report/v1"
+    },
+    "reportId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "enum": [
+        "repository",
+        "organization"
+      ]
+    },
+    "generatedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "proposals": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "grants": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "executions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "conformance": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,1167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.com/schemas/autonomy-manifest/v6",
+  "title": "Wellmanifest Autonomy manifest and runtime profile",
+  "oneOf": [
+    { "$ref": "#/$defs/manifest" },
+    { "$ref": "#/$defs/profile" }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:/-]*$",
+      "minLength": 3
+    },
+    "uri": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "branch": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:\\.\\.|//|@\\{|[~^:?*\\[\\\\])).+$"
+    },
+    "pathGlob": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z]:[\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$)).+$"
+    },
+    "stringSet": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "roleName": {
+      "enum": [
+        "observer",
+        "dispatcher",
+        "planner",
+        "implementer",
+        "validator",
+        "publisher",
+        "auditor"
+      ]
+    },
+    "authority": {
+      "enum": [
+        "observe",
+        "trigger-cycle",
+        "claim-cycle",
+        "reconcile-cycle",
+        "select-task",
+        "propose-plan",
+        "create-ticket",
+        "create-branch",
+        "edit-candidate",
+        "test-candidate",
+        "commit-candidate",
+        "push-candidate",
+        "open-pull-request",
+        "issue-validator-attestation",
+        "approve-via-validator-app",
+        "merge-pull-request",
+        "post-merge-read-back",
+        "append-audit-receipt"
+      ]
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "principal",
+        "provider",
+        "authorities",
+        "forbiddenAuthorities",
+        "workspaceIsolation"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "role": { "$ref": "#/$defs/roleName" },
+        "principal": { "$ref": "#/$defs/id" },
+        "provider": { "type": "string", "minLength": 1 },
+        "model": { "type": ["string", "null"], "minLength": 1 },
+        "authorities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/authority" },
+          "uniqueItems": true
+        },
+        "forbiddenAuthorities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/authority" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "workspaceIsolation": {
+          "enum": ["read-only", "dedicated-worktree", "fresh-checkout", "protected-service"]
+        }
+      }
+    },
+    "separation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["left", "right", "dimensions"],
+      "properties": {
+        "left": { "$ref": "#/$defs/id" },
+        "right": { "$ref": "#/$defs/id" },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "enum": ["principal", "credential", "workspace", "approval-identity"]
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "stage", "kind", "producer", "protected", "failClosed"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "stage": {
+          "enum": [
+            "pre-cycle",
+            "pre-edit",
+            "pre-push",
+            "pre-approval",
+            "pre-merge",
+            "post-merge"
+          ]
+        },
+        "kind": {
+          "enum": ["liveness", "deterministic", "independent-attestation", "read-back"]
+        },
+        "producer": { "$ref": "#/$defs/id" },
+        "protected": { "type": "boolean" },
+        "failClosed": { "const": true }
+      }
+    },
+    "profileRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "digest"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "version": { "$ref": "#/$defs/semver" },
+        "digest": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$schema",
+        "schema",
+        "id",
+        "version",
+        "status",
+        "subject",
+        "grant",
+        "fleet",
+        "riskPolicy",
+        "budgets",
+        "queue",
+        "executionLiveness",
+        "pipeline",
+        "changeControl",
+        "publication",
+        "receipts",
+        "continuation"
+      ],
+      "properties": {
+        "$schema": { "const": "https://wellmanifest.com/schemas/autonomy-manifest/v6" },
+        "schema": { "const": "wellmanifest.autonomy/manifest/v6" },
+        "id": { "$ref": "#/$defs/uri" },
+        "version": { "$ref": "#/$defs/semver" },
+        "status": { "enum": ["draft", "active", "suspended", "revoked", "expired"] },
+        "subject": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository",
+            "defaultBranch",
+            "adoptedRevision",
+            "policyDigest",
+            "profile"
+          ],
+          "properties": {
+            "repository": { "$ref": "#/$defs/repository" },
+            "defaultBranch": { "$ref": "#/$defs/branch" },
+            "adoptedRevision": { "$ref": "#/$defs/sha" },
+            "policyDigest": { "$ref": "#/$defs/digest" },
+            "profile": { "$ref": "#/$defs/profileRef" }
+          }
+        },
+        "grant": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "issuer",
+            "issuedAt",
+            "notBefore",
+            "reviewAt",
+            "expiresAt",
+            "scope",
+            "constraints"
+          ],
+          "properties": {
+            "id": { "$ref": "#/$defs/uri" },
+            "issuer": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "kind"],
+              "properties": {
+                "id": { "$ref": "#/$defs/id" },
+                "kind": { "enum": ["human", "organization", "external-authority"] }
+              }
+            },
+            "issuedAt": { "type": "string", "format": "date-time" },
+            "notBefore": { "type": "string", "format": "date-time" },
+            "reviewAt": { "type": "string", "format": "date-time" },
+            "expiresAt": { "type": "string", "format": "date-time" },
+            "scope": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "repositories",
+                "branches",
+                "pathAllow",
+                "pathDeny",
+                "actions",
+                "riskCeiling"
+              ],
+              "properties": {
+                "repositories": {
+                  "type": "array",
+                  "items": { "$ref": "#/$defs/repository" },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "branches": {
+                  "type": "array",
+                  "items": { "$ref": "#/$defs/branch" },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "pathAllow": {
+                  "type": "array",
+                  "items": { "$ref": "#/$defs/pathGlob" },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "pathDeny": {
+                  "type": "array",
+                  "items": { "$ref": "#/$defs/pathGlob" },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "actions": {
+                  "type": "array",
+                  "items": { "$ref": "#/$defs/authority" },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "riskCeiling": { "enum": ["low", "moderate"] }
+              }
+            },
+            "constraints": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "noPerPullRequestHumanApproval",
+                "allowAutomatedMerge",
+                "selfExtension",
+                "selfRenewal",
+                "killSwitch",
+                "killSwitchExpected"
+              ],
+              "properties": {
+                "noPerPullRequestHumanApproval": { "const": true },
+                "allowAutomatedMerge": { "const": true },
+                "selfExtension": { "const": false },
+                "selfRenewal": { "const": false },
+                "killSwitch": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]+$" },
+                "killSwitchExpected": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        },
+        "fleet": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["roles", "separation"],
+          "properties": {
+            "roles": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/role" },
+              "minItems": 7,
+              "uniqueItems": true
+            },
+            "separation": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/separation" },
+              "minItems": 3,
+              "uniqueItems": true
+            }
+          }
+        },
+        "riskPolicy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["autonomousTiers", "escalatedTiers", "excludedEffects"],
+          "properties": {
+            "autonomousTiers": {
+              "type": "array",
+              "items": { "enum": ["low", "moderate"] },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "escalatedTiers": {
+              "type": "array",
+              "items": { "enum": ["high", "critical"] },
+              "minItems": 2,
+              "uniqueItems": true
+            },
+            "excludedEffects": { "$ref": "#/$defs/stringSet" }
+          }
+        },
+        "budgets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "maxFilesPerChange",
+            "maxComponentsPerChange",
+            "maxPublicInterfacesPerChange",
+            "maxRuntimeDependenciesPerChange",
+            "maxMinutesPerCycle",
+            "maxCostUsdPerCycle",
+            "maxRetriesPerTask",
+            "maxConsecutiveCycles",
+            "maxConcurrentTasks",
+            "cooldownSeconds",
+            "leaseSeconds"
+          ],
+          "properties": {
+            "maxFilesPerChange": { "type": "integer", "minimum": 1, "maximum": 50 },
+            "maxComponentsPerChange": { "type": "integer", "minimum": 1, "maximum": 10 },
+            "maxPublicInterfacesPerChange": { "type": "integer", "minimum": 0, "maximum": 10 },
+            "maxRuntimeDependenciesPerChange": { "type": "integer", "minimum": 0, "maximum": 10 },
+            "maxMinutesPerCycle": { "type": "integer", "minimum": 1, "maximum": 240 },
+            "maxCostUsdPerCycle": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+            "maxRetriesPerTask": { "type": "integer", "minimum": 0, "maximum": 5 },
+            "maxConsecutiveCycles": { "type": "integer", "minimum": 1, "maximum": 100 },
+            "maxConcurrentTasks": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "cooldownSeconds": { "type": "integer", "minimum": 1, "maximum": 86400 },
+            "leaseSeconds": { "type": "integer", "minimum": 60, "maximum": 86400 }
+          }
+        },
+        "queue": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "selection",
+            "freshnessSeconds",
+            "deduplication",
+            "humanBoundaryLabels",
+            "oneMutationPerCycle",
+            "durable",
+            "delivery",
+            "checkpointStore",
+            "idempotencyBindings",
+            "deadLetterAfterAttempts",
+            "resumeFromCheckpoint",
+            "effectReconciliation"
+          ],
+          "properties": {
+            "source": { "enum": ["planfile", "todo2code", "composite"] },
+            "selection": { "const": "runnable-priority-dag" },
+            "freshnessSeconds": { "type": "integer", "minimum": 60, "maximum": 2592000 },
+            "deduplication": { "const": "fingerprint" },
+            "humanBoundaryLabels": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "minItems": 2,
+              "uniqueItems": true
+            },
+            "oneMutationPerCycle": { "const": true },
+            "durable": { "const": true },
+            "delivery": { "const": "at-least-once" },
+            "checkpointStore": { "$ref": "#/$defs/uri" },
+            "idempotencyBindings": {
+              "type": "array",
+              "items": {
+                "enum": ["repository", "ticket", "correlationId", "headSha", "operation"]
+              },
+              "minItems": 5,
+              "maxItems": 5,
+              "uniqueItems": true
+            },
+            "deadLetterAfterAttempts": { "type": "integer", "minimum": 1, "maximum": 10 },
+            "resumeFromCheckpoint": { "const": true },
+            "effectReconciliation": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode",
+                "successOutcomes",
+                "duplicateOutcome",
+                "externalReadBack",
+                "requiredBindings",
+                "alreadyAppliedRequiredBindings",
+                "repeatReviewOrMerge",
+                "closedUnmergedOutcome",
+                "staleSubjectOutcome",
+                "ambiguousReceiptOutcome"
+              ],
+              "properties": {
+                "mode": { "const": "at-most-one-authoritative-effect" },
+                "successOutcomes": {
+                  "type": "array",
+                  "items": { "enum": ["applied", "already-applied"] },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "uniqueItems": true
+                },
+                "duplicateOutcome": { "const": "already-applied" },
+                "externalReadBack": { "const": true },
+                "requiredBindings": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "repository",
+                      "target",
+                      "headSha",
+                      "ticket",
+                      "correlationId",
+                      "operation",
+                      "externalEffectId"
+                    ]
+                  },
+                  "minItems": 7,
+                  "maxItems": 7,
+                  "uniqueItems": true
+                },
+                "alreadyAppliedRequiredBindings": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "repository",
+                      "pullRequest",
+                      "baseSha",
+                      "headSha",
+                      "operation",
+                      "approvalId",
+                      "mergeCommitSha",
+                      "mergedAt"
+                    ]
+                  },
+                  "minItems": 8,
+                  "maxItems": 8,
+                  "uniqueItems": true
+                },
+                "repeatReviewOrMerge": { "const": false },
+                "closedUnmergedOutcome": { "const": "failed" },
+                "staleSubjectOutcome": { "const": "failed" },
+                "ambiguousReceiptOutcome": { "const": "failed" }
+              }
+            }
+          }
+        },
+        "executionLiveness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "primaryTrigger",
+            "watchdog",
+            "heartbeat",
+            "invocationIdentity",
+            "independentPrincipals",
+            "manualDispatchProvesLiveness",
+            "missedTriggerStatus",
+            "perRepositoryIsolation",
+            "unrelatedFailureBlocksMerge",
+            "aggregateStatusAuthoritative",
+            "registry",
+            "canary"
+          ],
+          "properties": {
+            "primaryTrigger": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "kind", "principal", "protected"],
+              "properties": {
+                "id": { "$ref": "#/$defs/id" },
+                "kind": { "enum": ["event", "scheduler", "durable-queue"] },
+                "principal": { "$ref": "#/$defs/id" },
+                "protected": { "const": true }
+              }
+            },
+            "watchdog": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "kind",
+                "principal",
+                "protected",
+                "maxSilenceSeconds",
+                "triggerOnSilence"
+              ],
+              "properties": {
+                "id": { "$ref": "#/$defs/id" },
+                "kind": { "const": "independent-scheduler" },
+                "principal": { "$ref": "#/$defs/id" },
+                "protected": { "const": true },
+                "maxSilenceSeconds": { "type": "integer", "minimum": 60, "maximum": 86400 },
+                "triggerOnSilence": { "const": true }
+              }
+            },
+            "heartbeat": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "expectedIntervalSeconds",
+                "deliveryGraceSeconds",
+                "receiptRequired",
+                "protectedMonitor",
+                "missedCycleReceiptRequired",
+                "lateDeliveryPolicy",
+                "manualRecoveryRestoresLiveness"
+              ],
+              "properties": {
+                "expectedIntervalSeconds": { "type": "integer", "minimum": 60, "maximum": 86400 },
+                "deliveryGraceSeconds": { "type": "integer", "minimum": 0, "maximum": 86400 },
+                "receiptRequired": { "const": true },
+                "protectedMonitor": { "const": true },
+                "missedCycleReceiptRequired": { "const": true },
+                "lateDeliveryPolicy": { "const": "deduplicate-with-recovery" },
+                "manualRecoveryRestoresLiveness": { "const": false }
+              }
+            },
+            "invocationIdentity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "correlationRequired",
+                "providerRunIdentityRequired",
+                "preDispatchBoundaryRequired",
+                "postBoundaryOnly",
+                "requiredBindings",
+                "matrixChildCorrelationRequired",
+                "ambiguousRunOutcome"
+              ],
+              "properties": {
+                "correlationRequired": { "const": true },
+                "providerRunIdentityRequired": { "const": true },
+                "preDispatchBoundaryRequired": { "const": true },
+                "postBoundaryOnly": { "const": true },
+                "requiredBindings": {
+                  "type": "array",
+                  "items": {
+                    "enum": ["strategy", "repository", "target", "headSha", "correlationId"]
+                  },
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "uniqueItems": true
+                },
+                "matrixChildCorrelationRequired": { "const": true },
+                "ambiguousRunOutcome": { "const": "failed" }
+              }
+            },
+            "independentPrincipals": { "const": true },
+            "manualDispatchProvesLiveness": { "const": false },
+            "missedTriggerStatus": { "const": "degraded" },
+            "perRepositoryIsolation": { "const": true },
+            "unrelatedFailureBlocksMerge": { "const": false },
+            "aggregateStatusAuthoritative": { "const": false },
+            "registry": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source", "digest", "protected", "singleSource", "requiredBindings", "driftCheck"],
+              "properties": {
+                "source": { "$ref": "#/$defs/uri" },
+                "digest": { "$ref": "#/$defs/digest" },
+                "protected": { "const": true },
+                "singleSource": { "const": true },
+                "requiredBindings": {
+                  "type": "array",
+                  "items": {
+                    "enum": ["repository", "baseBranch", "requiredChecks", "checkProvenance", "validatorIdentity", "mergePolicy"]
+                  },
+                  "minItems": 6,
+                  "maxItems": 6,
+                  "uniqueItems": true
+                },
+                "driftCheck": { "const": true }
+              }
+            },
+            "canary": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["mode", "maximumAgeSeconds", "manualDispatchCounts", "requiredReceipts"],
+              "properties": {
+                "mode": { "const": "protected-low-risk-pr" },
+                "maximumAgeSeconds": { "type": "integer", "minimum": 60, "maximum": 604800 },
+                "manualDispatchCounts": { "const": false },
+                "requiredReceipts": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "trigger-delivery",
+                      "scheduler-heartbeat",
+                      "queue-claim",
+                      "registry-resolution",
+                      "check-provenance",
+                      "policy-convergence",
+                      "deterministic-validation",
+                      "independent-validation",
+                      "publication",
+                      "read-back",
+                      "branch-cleanup"
+                    ]
+                  },
+                  "minItems": 11,
+                  "maxItems": 11,
+                  "uniqueItems": true
+                }
+              }
+            }
+          }
+        },
+        "pipeline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["states", "requiredGates", "onFailure", "onOutOfScope"],
+          "properties": {
+            "states": {
+              "type": "array",
+              "prefixItems": [
+                { "const": "dispatch" },
+                { "const": "claim" },
+                { "const": "observe" },
+                { "const": "evidence" },
+                { "const": "plan" },
+                { "const": "grant-check" },
+                { "const": "isolated-edit" },
+                { "const": "deterministic-validate" },
+                { "const": "independent-validate" },
+                { "const": "publish-pr" },
+                { "const": "exact-head-gate" },
+                { "const": "post-approval-convergence" },
+                { "const": "protected-merge" },
+                { "const": "post-merge-verify" },
+                { "const": "checkpoint" },
+                { "const": "continue" }
+              ],
+              "minItems": 16,
+              "maxItems": 16
+            },
+            "requiredGates": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/gate" },
+              "minItems": 15,
+              "uniqueItems": true
+            },
+            "onFailure": { "const": "fail-closed" },
+            "onOutOfScope": { "const": "escalate" }
+          }
+        },
+        "changeControl": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "intentHistory",
+            "baseRefresh",
+            "contractMigration",
+            "checkProvenance",
+            "publicationConvergence",
+            "supersededWork",
+            "providerReads"
+          ],
+          "properties": {
+            "intentHistory": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["checkpointBeforeImplementation", "immutableScope"],
+              "properties": {
+                "checkpointBeforeImplementation": { "const": true },
+                "immutableScope": { "const": true }
+              }
+            },
+            "baseRefresh": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["acceptedBaseRequired", "revalidateAll", "historyRewrite", "mode"],
+              "properties": {
+                "acceptedBaseRequired": { "const": true },
+                "revalidateAll": { "const": true },
+                "historyRewrite": { "const": false },
+                "mode": { "const": "successor-pull-request" }
+              }
+            },
+            "contractMigration": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "exactVersionAllowlist",
+                "resolveBeforeConsumerExecution",
+                "unknownVersion",
+                "consumerInventoryRequired",
+                "allConsumersMustPass",
+                "requiredSurfaces"
+              ],
+              "properties": {
+                "exactVersionAllowlist": { "const": true },
+                "resolveBeforeConsumerExecution": { "const": true },
+                "unknownVersion": { "const": "fail-closed" },
+                "consumerInventoryRequired": { "const": true },
+                "allConsumersMustPass": { "const": true },
+                "requiredSurfaces": {
+                  "type": "array",
+                  "items": {
+                    "enum": ["local", "container-image", "compose", "hosted-ci", "validator"]
+                  },
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "uniqueItems": true
+                }
+              }
+            },
+            "checkProvenance": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "protectedRegistry",
+                "requiredBindings",
+                "authoritativeProducerRequired",
+                "duplicateContextPolicy",
+                "nonAuthoritativeStatusBlocksMerge"
+              ],
+              "properties": {
+                "protectedRegistry": { "const": true },
+                "requiredBindings": {
+                  "type": "array",
+                  "items": {
+                    "enum": ["producer", "event", "repository", "headSha", "checkName"]
+                  },
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "uniqueItems": true
+                },
+                "authoritativeProducerRequired": { "const": true },
+                "duplicateContextPolicy": { "const": "reject-ambiguous" },
+                "nonAuthoritativeStatusBlocksMerge": { "const": false }
+              }
+            },
+            "publicationConvergence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "effectivePolicySourceProtected",
+                "registryMustMatchEffectivePolicy",
+                "preApprovalCheckPolicy",
+                "approvalTriggeredChecksDeferred",
+                "approvalStartsNewEpoch",
+                "postApprovalChecksRequired",
+                "postApprovalAttemptRequired",
+                "terminalSuccessRequired",
+                "minimumStableReads",
+                "boundedSameHeadRetry",
+                "requiredRebindings"
+              ],
+              "properties": {
+                "effectivePolicySourceProtected": { "const": true },
+                "registryMustMatchEffectivePolicy": { "const": true },
+                "preApprovalCheckPolicy": { "const": "terminal-success-non-circular" },
+                "approvalTriggeredChecksDeferred": { "const": true },
+                "approvalStartsNewEpoch": { "const": true },
+                "postApprovalChecksRequired": { "const": true },
+                "postApprovalAttemptRequired": { "const": true },
+                "terminalSuccessRequired": { "const": true },
+                "minimumStableReads": { "const": 2 },
+                "boundedSameHeadRetry": { "const": true },
+                "requiredRebindings": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "repository",
+                      "pullRequest",
+                      "headSha",
+                      "baseSha",
+                      "approvalId",
+                      "requiredCheckSet",
+                      "policyDigest",
+                      "registryDigest"
+                    ]
+                  },
+                  "minItems": 8,
+                  "maxItems": 8,
+                  "uniqueItems": true
+                }
+              }
+            },
+            "supersededWork": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sameRepositorySuccessor",
+                "successorMergeRequired",
+                "losslessProofRequired",
+                "requiredBindings",
+                "uniqueDataPolicy",
+                "equivalentBranchDisposition",
+                "closureEffect",
+                "unresolvedBranchDisposition",
+                "standingPolicyAuthorizesProvenDeletion",
+                "postDispositionReadBack"
+              ],
+              "properties": {
+                "sameRepositorySuccessor": { "const": true },
+                "successorMergeRequired": { "const": true },
+                "losslessProofRequired": { "const": true },
+                "requiredBindings": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "predecessorRepository",
+                      "predecessorPullRequest",
+                      "predecessorHeadSha",
+                      "successorPullRequest",
+                      "successorHeadSha",
+                      "successorMergeSha",
+                      "contentDisposition",
+                      "receiptDigest"
+                    ]
+                  },
+                  "minItems": 8,
+                  "maxItems": 8,
+                  "uniqueItems": true
+                },
+                "uniqueDataPolicy": { "const": "preserve" },
+                "equivalentBranchDisposition": { "const": "delete-after-lossless-proof" },
+                "closureEffect": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "allowedModes",
+                    "providerCoupledEffectIsSingleMutation",
+                    "explicitCloseOnlyWhenStillOpen",
+                    "requiredReadBack"
+                  ],
+                  "properties": {
+                    "allowedModes": {
+                      "type": "array",
+                      "items": { "enum": ["explicit-later", "provider-coupled"] },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "uniqueItems": true
+                    },
+                    "providerCoupledEffectIsSingleMutation": { "const": true },
+                    "explicitCloseOnlyWhenStillOpen": { "const": true },
+                    "requiredReadBack": {
+                      "type": "array",
+                      "items": {
+                        "enum": [
+                          "branchAbsent",
+                          "pullRequestClosed",
+                          "pullRequestUnmerged",
+                          "archiveHeadPreserved"
+                        ]
+                      },
+                      "minItems": 4,
+                      "maxItems": 4,
+                      "uniqueItems": true
+                    }
+                  }
+                },
+                "unresolvedBranchDisposition": { "const": "keep-pull-request-open" },
+                "standingPolicyAuthorizesProvenDeletion": { "const": true },
+                "postDispositionReadBack": { "const": true }
+              }
+            },
+            "providerReads": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["boundedRetries", "rateLimitStatus", "fallbackMustPreserveAuthority"],
+              "properties": {
+                "boundedRetries": { "const": true },
+                "rateLimitStatus": { "const": "degraded" },
+                "fallbackMustPreserveAuthority": { "const": true }
+              }
+            }
+          }
+        },
+        "publication": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "approval",
+            "requiredChecks",
+            "bindings",
+            "sameRepositoryOnly",
+            "recheckBaseBeforeMerge",
+            "autonomousMerge",
+            "mergeMode",
+            "nativeAutoMerge",
+            "directDefaultBranchPush",
+            "deleteBranchAfterMerge",
+            "postMergeReadBack"
+          ],
+          "properties": {
+            "mode": { "const": "pull-request" },
+            "approval": { "enum": ["trusted-validator-app", "signed-validator-attestation"] },
+            "requiredChecks": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "minItems": 4,
+              "uniqueItems": true
+            },
+            "bindings": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "repository",
+                  "pullRequest",
+                  "headSha",
+                  "baseSha",
+                  "ticket",
+                  "grant",
+                  "profileDigest",
+                  "actor"
+                ]
+              },
+              "minItems": 8,
+              "maxItems": 8,
+              "uniqueItems": true
+            },
+            "sameRepositoryOnly": { "const": true },
+            "recheckBaseBeforeMerge": { "const": true },
+            "autonomousMerge": { "const": true },
+            "mergeMode": { "const": "protected-explicit" },
+            "nativeAutoMerge": { "const": false },
+            "directDefaultBranchPush": { "const": false },
+            "deleteBranchAfterMerge": { "const": true },
+            "postMergeReadBack": { "const": true }
+          }
+        },
+        "receipts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["store", "required", "redaction", "retentionDays"],
+          "properties": {
+            "store": { "$ref": "#/$defs/uri" },
+            "required": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "observation",
+                  "trigger-delivery",
+                  "queue-claim",
+                  "registry-resolution",
+                  "intent-checkpoint",
+                  "base-refresh",
+                  "contract-migration",
+                  "check-provenance",
+                  "policy-convergence",
+                  "supersession-disposition",
+                  "plan",
+                  "grant-check",
+                  "change",
+                  "deterministic-validation",
+                  "independent-validation",
+                  "publication",
+                  "read-back",
+                  "liveness-canary",
+                  "branch-cleanup",
+                  "scheduler-heartbeat",
+                  "missed-cycle",
+                  "effect-reconciliation"
+                ]
+              },
+              "minItems": 22,
+              "maxItems": 22,
+              "uniqueItems": true
+            },
+            "redaction": { "const": "secret-free" },
+            "retentionDays": { "type": "integer", "minimum": 30, "maximum": 3650 }
+          }
+        },
+        "continuation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "nextTaskWithoutHumanApproval",
+            "closeOnlyAfterReadBack",
+            "stopConditions"
+          ],
+          "properties": {
+            "enabled": { "const": true },
+            "nextTaskWithoutHumanApproval": { "const": true },
+            "closeOnlyAfterReadBack": { "const": true },
+            "stopConditions": { "$ref": "#/$defs/stringSet" }
+          }
+        }
+      }
+    },
+    "profileBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "product", "role", "mode", "capabilities", "contracts", "restrictions"],
+      "properties": {
+        "stage": {
+          "enum": ["dispatch", "observe", "evidence", "plan", "implement", "validate", "publish", "audit"]
+        },
+        "product": {
+          "type": "string",
+          "pattern": "^(subactor|semcod|wellmanifest)/[A-Za-z0-9_.-]+$"
+        },
+        "role": { "$ref": "#/$defs/roleName" },
+        "mode": {
+          "enum": [
+            "read-only",
+            "protected-dispatch",
+            "propose-only",
+            "candidate-write",
+            "validate-only",
+            "protected-publish",
+            "append-only-audit"
+          ]
+        },
+        "capabilities": { "$ref": "#/$defs/stringSet" },
+        "contracts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/uri" },
+          "uniqueItems": true
+        },
+        "restrictions": { "$ref": "#/$defs/stringSet" }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$schema",
+        "schema",
+        "id",
+        "version",
+        "status",
+        "ownership",
+        "bindings",
+        "protectedBoundaries"
+      ],
+      "properties": {
+        "$schema": { "const": "https://wellmanifest.com/schemas/autonomy-manifest/v6" },
+        "schema": { "const": "wellmanifest.autonomy/profile/v6" },
+        "id": { "$ref": "#/$defs/id" },
+        "version": { "$ref": "#/$defs/semver" },
+        "status": { "enum": ["experimental", "stable", "deprecated"] },
+        "ownership": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["standardOwner", "runtimeOwners"],
+          "properties": {
+            "standardOwner": { "const": "wellmanifest/autonomy" },
+            "runtimeOwners": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^(subactor|semcod)/[A-Za-z0-9_.-]+$" },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        },
+        "bindings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/profileBinding" },
+          "minItems": 7,
+          "uniqueItems": true
+        },
+        "protectedBoundaries": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "profileDigestExternal",
+            "durableQueueProtected",
+            "watchdogPrincipalIndependent",
+            "heartbeatEvidenceExternal",
+            "invocationCorrelationProtected",
+            "effectReceiptExternal",
+            "registryDigestExternal",
+            "effectivePolicyExternal",
+            "approvalEventObservedExternally",
+            "supersessionDispositionProtected",
+            "targetOutcomeIsolated",
+            "validatorPrincipalIndependent",
+            "publisherCredentialProtected",
+            "llmVerdictAdvisory"
+          ],
+          "properties": {
+            "profileDigestExternal": { "const": true },
+            "durableQueueProtected": { "const": true },
+            "watchdogPrincipalIndependent": { "const": true },
+            "heartbeatEvidenceExternal": { "const": true },
+            "invocationCorrelationProtected": { "const": true },
+            "effectReceiptExternal": { "const": true },
+            "registryDigestExternal": { "const": true },
+            "effectivePolicyExternal": { "const": true },
+            "approvalEventObservedExternally": { "const": true },
+            "supersessionDispositionProtected": { "const": true },
+            "targetOutcomeIsolated": { "const": true },
+            "validatorPrincipalIndependent": { "const": true },
+            "publisherCredentialProtected": { "const": true },
+            "llmVerdictAdvisory": { "const": true },
+            "dualSourceWakeup": {
+              "type": "array",
+              "items": { "enum": ["github-actions", "onedev-local-verify"] },
+              "minItems": 2,
+              "uniqueItems": true
+            },
+            "publicationBusyRetry": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["errorCode", "preserveExactHead", "bypassLockForbidden"],
+              "properties": {
+                "errorCode": { "const": "PUBLICATION_REPOSITORY_BUSY" },
+                "preserveExactHead": { "const": true },
+                "bypassLockForbidden": { "const": true }
+              }
+            },
+            "registryDslRefresh": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["enabled", "command"],
+              "properties": {
+                "enabled": { "const": true },
+                "command": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

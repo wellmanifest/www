@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.com/schemas/llm-account-tool/v1",
+  "title": "Wellmanifest LLM Account Tool and Automated Profile Generation Specification v1",
+  "description": "Standardized schema for automated discovery, multi-provider credentials isolation, profile synthesis, and application binding across local host and remote container environments.",
+  "oneOf": [
+    { "$ref": "#/$defs/discoveryReport" },
+    { "$ref": "#/$defs/profileDefinition" },
+    { "$ref": "#/$defs/accountManifest" },
+    { "$ref": "#/$defs/toolInvocation" }
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "providerName": {
+      "type": "string",
+      "enum": ["chatgpt", "openai", "anthropic", "claude", "gemini", "google", "cursor", "copilot", "github-copilot", "openrouter", "opencode", "generic"]
+    },
+    "providerCredential": {
+      "type": "object",
+      "required": ["provider", "account_email", "store_path", "status"],
+      "properties": {
+        "provider": { "$ref": "#/$defs/providerName" },
+        "account_email": { "type": "string" },
+        "store_path": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "expired", "detected", "missing"] },
+        "metadata": { "type": "object" }
+      }
+    },
+    "agentTool": {
+      "type": "object",
+      "required": ["name", "binary", "available"],
+      "properties": {
+        "name": { "type": "string" },
+        "binary": { "type": "string" },
+        "available": { "type": "boolean" },
+        "version": { "type": "string" },
+        "path": { "type": "string" }
+      }
+    },
+    "attachedApplication": {
+      "type": "object",
+      "required": ["type", "command"],
+      "properties": {
+        "type": { "type": "string", "enum": ["browser", "terminal", "file_manager", "agent_cli", "custom"] },
+        "command": { "type": "string" },
+        "desktop": { "type": "integer", "minimum": 0 },
+        "user_data_dir": { "type": "string" },
+        "working_directory": { "type": "string" }
+      }
+    },
+    "dockerMount": {
+      "type": "object",
+      "required": ["host_path", "container_path", "mode"],
+      "properties": {
+        "host_path": { "type": "string" },
+        "container_path": { "type": "string" },
+        "mode": { "type": "string", "enum": ["rw", "ro"] },
+        "zero_copy": { "type": "boolean", "default": true }
+      }
+    },
+    "discoveryReport": {
+      "type": "object",
+      "required": ["schema_version", "host_id", "discovered_at", "credentials", "available_agents"],
+      "properties": {
+        "schema_version": { "const": "llm-account-tool/v1" },
+        "host_id": { "type": "string" },
+        "discovered_at": { "type": "string", "format": "date-time" },
+        "credentials": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/providerCredential" }
+        },
+        "available_agents": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/agentTool" }
+        },
+        "suggested_profiles": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/profileDefinition" }
+        }
+      }
+    },
+    "profileDefinition": {
+      "type": "object",
+      "required": ["id", "novnc_port", "email", "providers"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "email": { "type": "string" },
+        "novnc_port": { "type": "integer", "minimum": 1024, "maximum": 65535 },
+        "vnc_password": { "type": "string" },
+        "providers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "slot": { "type": "integer" },
+              "env_file": { "type": "string" },
+              "token": { "type": "string" }
+            }
+          }
+        },
+        "attached_applications": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/attachedApplication" }
+        },
+        "docker_mounts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dockerMount" }
+        },
+        "display": { "type": "string", "default": ":1" }
+      }
+    },
+    "accountManifest": {
+      "type": "object",
+      "required": ["version", "accounts"],
+      "properties": {
+        "version": { "type": "integer" },
+        "accounts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/profileDefinition" }
+        }
+      }
+    },
+    "toolInvocation": {
+      "type": "object",
+      "required": ["tool", "action", "profile_id"],
+      "properties": {
+        "tool": { "type": "string" },
+        "action": { "type": "string", "enum": ["discover", "generate", "launch", "sync", "inspect"] },
+        "profile_id": { "$ref": "#/$defs/identifier" },
+        "parameters": { "type": "object" }
+      }
+    }
+  }
+}

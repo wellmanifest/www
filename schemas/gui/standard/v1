@@ -1,0 +1,319 @@
+{
+  "schema": "wellmanifest.gui/standard/v1",
+  "$id": "https://wellmanifest.com/schemas/gui/standard/v1",
+  "id": "wellmanifest/gui",
+  "version": 7,
+  "status": "canonical",
+  "updated": "2026-10-04",
+  "title": "GUI standardization (wellmanifest/gui)",
+  "standardOwner": "wellmanifest",
+  "placement": {
+    "home": "wellmanifest",
+    "shape": "domain_pack",
+    "adopt": "wellmanifest/gui"
+  },
+  "authority": "propose-only",
+  "principles": [
+    {
+      "id": "toolbar-header",
+      "name": "Section toolbar and title",
+      "requirement": "Every panel section starts with a toolbar containing a section title (with SVG icon), optional helper text, and section view controls when multiple presentation modes exist."
+    },
+    {
+      "id": "view-switch-modes",
+      "name": "Multi-mode presentation",
+      "requirement": "Data sections support switching presentation modes (cards, table, list, matrix, …) without a full page reload. View-switch contains presentation modes only. Standard modes are written to item_view=, never to view=."
+    },
+    {
+      "id": "create-primary-button-left",
+      "name": "Create via primary Add button",
+      "requirement": "Preferred identities-style layout: a primary Add/create button sits to the LEFT of .item-view-switch on the same toolbar row (.section-view-toolbar). The view-switch MUST NOT include add/import/create/register as a mode. Clicking Add opens the create form and sets the section-mode param view=add|import|…. Do not keep a duplicate create mode inside the switch. Do not duplicate a leading '+' character when an SVG plus icon is already present. Legacy create-last-in-switch is superseded by this layout."
+    },
+    {
+      "id": "viewport-preset-defaults",
+      "name": "Viewport preset and default item_view",
+      "requirement": "Chrome select #global-viewport writes viewport=mobile|tablet|pc. When item_view= is absent (and the user has not pinned a presentation mode), apply the preset default: tablet → cards (Panele); pc → table (Tabela); mobile → cards. Switching viewport reapplies that preset default. Afterwards item_view and viewport stay independent. Do not encode presentation in view=. view=panels remains an alias only when reading legacy URLs; write item_view=cards."
+    },
+    {
+      "id": "responsive-default-view",
+      "name": "Device-aware default view",
+      "requirement": "Superseded for presentation by viewport-preset-defaults. When neither viewport= nor item_view= is present, infer the viewport from width (pc >1024, tablet ≤1024, mobile ≤640) and apply the same defaults (tablet/mobile → cards, pc → table). Explicit item_view= always wins. Optional session/local pin must not override an explicit URL."
+    },
+    {
+      "id": "drawer-vs-rail",
+      "name": "Drawer on compact viewports, rail on PC",
+      "requirement": "On viewport=pc the primary workspace rail stays visible with #active-organization. On viewport=mobile and viewport=tablet the rail is hidden; a hamburger opens a drawer built from the same PANEL_NAV and the same organization select (same options, including value=__new__). The top navbar brand row must not duplicate the tenant switcher. Compact viewports use width 100% (not 100vw) and overflow-x clip; 375px must not scroll horizontally."
+    },
+    {
+      "id": "section-view-toolbar-full-width",
+      "name": "Full-width section controls",
+      "requirement": "The Add + view-switch row (.section-view-toolbar) stretches across the section width so controls read as one bar (flex stretch), not a cramped inline-only cluster."
+    },
+    {
+      "id": "top-down-prepend",
+      "name": "Newest first",
+      "requirement": "Creating a resource prepends it to the collection [new, ...prev]."
+    },
+    {
+      "id": "infinite-scroll",
+      "name": "Lazy loading",
+      "requirement": "Production collections use a unified infinite-scroll (or equivalent) footer to load further pages."
+    },
+    {
+      "id": "url-state-persistence",
+      "name": "URL state sync",
+      "requirement": "Panel state is shareable without full reload. Layered history: tab changes use history.pushState; chrome (viewport, item_view, lang, currency, theme, organization, menu) uses history.replaceState. Canonical section params: tab, view (create/section mode only), nested selection ids (project/host/org/…), registry, tag, filter. Canonical chrome params: viewport, item_view, lang, currency, theme, organization, last, trail, menu."
+    },
+    {
+      "id": "tenant-vs-org-filter",
+      "name": "organization tenant vs org filter",
+      "requirement": "organization= is the active tenant slug (membership switch). org= remains a project/collection filter under a tab. Do not reuse org= for the tenant. A shareable URL with organization= that names a membership MUST restore that tenant."
+    },
+    {
+      "id": "action-trail",
+      "name": "Last actions in the URL",
+      "requirement": "Tab navigation records last=<previous-tab> and trail=<up to 4 prior tab ids, comma-separated, sanitized [a-z0-9-]>. Back/forward restores tab from history. Do not put secrets, tokens or PII in last/trail."
+    },
+    {
+      "id": "contextual-work-tabs",
+      "name": "Contextual work tabs",
+      "requirement": "Projects, tasks and calendar are panel tabs driven from contextual chat actions (.panel-contextual-chat-actions), not leaves of the organization rail. QUERY is read-only local context and never a mutating ticket POST. Ticket submit stays propose-only."
+    },
+    {
+      "id": "group-overview",
+      "name": "Rail group overview",
+      "requirement": "Clicking a rail group <summary> opens a graphical group overview (topology, relations, stats, logs) at tab=group-<group-id> (e.g. group-infrastructure). It must not silently select the first leaf of that group."
+    },
+    {
+      "id": "support-retired",
+      "name": "Support is not a rail registry",
+      "requirement": "Do not expose support as an organization-rail leaf or as a registry= enum value. tab=support and registry=support alias to the shared tasks ticket store. Client-thread sharing requires consent; do not treat support as a second ticket database."
+    },
+    {
+      "id": "org-project-artifact-hierarchy",
+      "name": "Org → project → artifacts",
+      "requirement": "When projects exist, present org filter, project list, then project detail with tickets/artifacts. IA order preference: contextual chat actions (projects/tasks/calendar) stay available on every tab; organization rail is tenants and registers only — not projects, tasks, calendar or support."
+    },
+    {
+      "id": "domain-vs-presentation",
+      "name": "Domain tabs vs presentation views",
+      "requirement": "Top-nav tab (URL tab=) identifies one content domain. Section view= is create/section mode only (add|import|list|…). Presentation is item_view= (cards|table|list|matrix|kanban|agenda|…) plus viewport=. Unrelated domains MUST NOT share one tab behind fake view modes — split into separate tabs (e.g. integrations vs mcp vs a2a) or use nested filters (registry=, tag=, filter=, org=)."
+    },
+    {
+      "id": "connector-registry",
+      "name": "Connector registry filters",
+      "requirement": "MCP and A2A are separate top-level tabs (or a dedicated connectors tab with registry=mcp|a2a). Each uses presentation item_view plus tag/text filters. Register via the primary Add button (not as a view-switch domain mode). New entries prepend. Do not nest MCP/A2A inside the API integrations catalogue tab."
+    },
+    {
+      "id": "system-chat-surface",
+      "name": "System chat surface",
+      "requirement": "When a system chat surface exists (e.g. OpenWebUI), durable URL configuration is account/hosting + server-side injection (env / PHP window global). Browser-only localStorage is optional override, never the sole persistence. Unavailable services fail gracefully."
+    },
+    {
+      "id": "site-footer",
+      "name": "One site footer",
+      "requirement": "Public pages and the signed-in app share one <footer class=\"footer\"> with product line plus compare/registry/marketplace/legal/contact links. Do not keep a second footer-links or product-specific Plesk/SaaS blurb. SPA shells with id=root render the footer in the app; PHP must not inject a duplicate."
+    },
+    {
+      "id": "svg-iconography",
+      "name": "Inline SVG icons",
+      "requirement": "Navigation and action icons use inline SVG components. Unicode/emoji as control icons are forbidden."
+    },
+    {
+      "id": "global-item-view-delegation",
+      "name": "Global item-view delegation",
+      "requirement": "When a global item-view selector (e.g. #global-item-view) is present, section toolbars delegate standard presentation switching (cards, table, list) to the global control and MUST NOT render redundant duplicate inline mode buttons. The global control writes item_view=, not view=."
+    },
+    {
+      "id": "workspace-rail-organization-switcher",
+      "name": "Workspace rail organization switcher",
+      "requirement": "In multi-tenant SaaS panels on viewport=pc, the primary rail navigation must expose an uncollapsed organization switcher (<select id='active-organization'>) with an inline '+ Nowa organizacja…' option. Switching organization writes organization=<slug> and establishes context on organization configuration (tab=configuration) unless the URL already names another allowed tab. Compact viewports place the same select in the drawer. The switcher must not be duplicated in the top navbar brand row."
+    },
+    {
+      "id": "page-kind",
+      "name": "Generic page kind",
+      "requirement": "Every public or authenticated page document uses wellmanifest.gui/page/v1 and declares page.kind from the closed set landing|marketplace|article|form|auth|panel. Panel collection contracts remain wellmanifest.gui/dsl/v1 surfaces. Do not force toolbar/Add-left invariants on landing, marketplace, article, form, or auth."
+    },
+    {
+      "id": "page-kind-match",
+      "name": "Intent kind matches observed kind",
+      "requirement": "When a URL or declared intent names a kind (e.g. action=contact → panel), the observed document kind MUST match. GUI-PAGE-KIND-001 is an error. Do not compare visual token drift across a kind mismatch."
+    },
+    {
+      "id": "visual-budget",
+      "name": "Per-kind visual budgets",
+      "requirement": "Observed font-family, color, and font-size counts MUST stay within page_profiles[kind].visualBudgets. Excess families, colors, or sizes are GUI-VIS-FONT-001 / GUI-VIS-COLOR-001 / GUI-VIS-TYPE-001. Budgets are defect thresholds, not a second brand SSOT — allowed tokens HOME in wellmanifest/brand + product brand."
+    },
+    {
+      "id": "heading-outline",
+      "name": "Heading outline",
+      "requirement": "Public marketing and content pages expose one H1 and a readable H2/H3 outline in page.structure.landmarks.headingOutline. Missing H1 is GUI-VIS-STRUCT-003. Missing main is GUI-VIS-STRUCT-004. kind=article without an article landmark is GUI-VIS-STRUCT-005. H1 without H2 on a heading-outline page is GUI-VIS-STRUCT-006."
+    },
+    {
+      "id": "compare-kind-first",
+      "name": "Compare kind before tokens",
+      "requirement": "wellmanifest.gui/page-compare/v1 sets comparable=same-kind|cross-kind|intent-mismatch. Cross-kind deltas are advisory (GUI-PAGE-KIND-002). Same-kind deltas are surface drift. Intent mismatch is not a visual-budget failure."
+    },
+    {
+      "id": "action-surface-parity",
+      "name": "Visible actions resolve and dispatch",
+      "requirement": "Do not render an action, shortcut, badge, menu item, link, or completion that cannot be resolved and dispatched by the active surface. Presentation, mnemonic resolution, completion, and dispatch MUST NOT be maintained as separately authored command lists. Unknown, duplicate, or ambiguous action identities fail closed; compatibility projections must derive from one versioned action registry."
+    },
+    {
+      "id": "interaction-capability-truth",
+      "name": "Hints describe active input capabilities",
+      "requirement": "Do not promise pointer clicks, letter shortcuts, arrow navigation, completion, submit expansion, or another interaction mode unless the active input driver supports and tests that mode. When capability detection is uncertain, present only the universally executable form."
+    },
+    {
+      "id": "runtime-provenance-visible",
+      "name": "Interface identifies its running source",
+      "requirement": "Do not present a dirty checkout, detached revision, unmerged branch, stale bundle, or unknown executable target as the canonical released interface. A diagnostic or operator-facing surface must expose bounded source provenance and distinguish released, development, and unknown posture without leaking filesystem secrets."
+    },
+    {
+      "id": "observation-currency",
+      "name": "Current state has freshness evidence",
+      "requirement": "Do not label cached, deduplicated, reconciled, or mixed-source data as current unless the projection carries source identity, observation time, and freshness posture. A terminal record MUST NOT remain actionable because one source or cache is stale; conflicts remain explicit until an authoritative reconciliation rule resolves them."
+    },
+    {
+      "id": "conversational-process-isolation",
+      "name": "Conversational stream purity and process isolation",
+      "requirement": "In interactive workspaces with chat or natural-language agent palettes, the conversation stream is strictly reserved for dialogue turns and concise structured execution receipts. Subprocesses and shell commands must not dump stdout/stderr into the chat log; outputs and interactive CLI terminals route to a dedicated Process/Terminal Artifact View referenced by RFC 3986 Action URI (process://) and Resource URN (urn:...)."
+    },
+    {
+      "id": "workspace-url-state-sync",
+      "name": "Bidirectional workspace URL state synchronization",
+      "requirement": "Multi-pane and dashboard workspaces deterministically serialize their operational state (layout, window ordering, pane views, focus, dialog, active tab, user query, target device, and interaction telemetry) via history.replaceState into canonical query parameters, and navigating to or reloading that URL faithfully reconstructs the identical visual and operational state."
+    },
+    {
+      "id": "window-media-recording",
+      "name": "Window media recording controls",
+      "requirement": "Panels expose standardized recording controls (Play/Stop toggle on headers and window tools menus) for window or workspace WebM video capture, binding results to registered media URNs."
+    }
+  ],
+  "page_kinds": ["landing", "marketplace", "article", "form", "auth", "panel", "unknown"],
+  "page_profiles": {
+    "landing": {
+      "role": "public",
+      "family": "marketing",
+      "requiredLandmarks": ["main", "h1", "footer"],
+      "panelChromeRequired": false,
+      "visualBudgets": { "fontFamilies": 3, "colors": 16, "fontSizes": 8 },
+      "appliesPrinciples": ["site-footer", "page-kind", "visual-budget", "heading-outline"]
+    },
+    "marketplace": {
+      "role": "public",
+      "family": "commerce",
+      "requiredLandmarks": ["main", "h1", "footer"],
+      "panelChromeRequired": false,
+      "visualBudgets": { "fontFamilies": 3, "colors": 8, "fontSizes": 5 },
+      "appliesPrinciples": ["site-footer", "page-kind", "visual-budget"]
+    },
+    "article": {
+      "role": "public",
+      "family": "content",
+      "requiredLandmarks": ["main", "h1", "footer", "article"],
+      "panelChromeRequired": false,
+      "visualBudgets": { "fontFamilies": 2, "colors": 8, "fontSizes": 6 },
+      "appliesPrinciples": ["site-footer", "page-kind", "visual-budget", "heading-outline"]
+    },
+    "form": {
+      "role": "public",
+      "family": "account",
+      "requiredLandmarks": ["main", "h1", "form", "footer"],
+      "panelChromeRequired": false,
+      "visualBudgets": { "fontFamilies": 2, "colors": 10, "fontSizes": 6 },
+      "appliesPrinciples": ["site-footer", "page-kind", "visual-budget"]
+    },
+    "auth": {
+      "role": "public",
+      "family": "account",
+      "requiredLandmarks": ["main", "form"],
+      "panelChromeRequired": false,
+      "visualBudgets": { "fontFamilies": 2, "colors": 8, "fontSizes": 5 },
+      "appliesPrinciples": ["page-kind", "visual-budget"]
+    },
+    "panel": {
+      "role": "authenticated",
+      "family": "workspace",
+      "requiredLandmarks": ["main", "footer"],
+      "panelChromeRequired": true,
+      "visualBudgets": { "fontFamilies": 3, "colors": 16, "fontSizes": 8 },
+      "appliesPrinciples": [
+        "toolbar-header",
+        "create-primary-button-left",
+        "url-state-persistence",
+        "site-footer",
+        "page-kind",
+        "page-kind-match",
+        "visual-budget",
+        "workspace-url-state-sync",
+        "conversational-process-isolation",
+        "window-media-recording"
+      ]
+    },
+    "unknown": {
+      "role": "public",
+      "family": "marketing",
+      "requiredLandmarks": ["main"],
+      "panelChromeRequired": false,
+      "visualBudgets": { "fontFamilies": 3, "colors": 16, "fontSizes": 8 },
+      "appliesPrinciples": ["page-kind", "visual-budget"]
+    }
+  },
+  "url_query_contract": {
+    "history": {
+      "tab": "pushState",
+      "chrome": "replaceState",
+      "section": "replaceState"
+    },
+    "params": {
+      "tab": "Top-level panel section id, including group-<id> overview tabs",
+      "view": "Section/create mode only (add|import|list|…). Not presentation.",
+      "item_view": "Presentation mode from #global-item-view (cards|list|table|…)",
+      "viewport": "Chrome preset from #global-viewport (mobile|tablet|pc)",
+      "lang": "UI language; always written, including lang=pl",
+      "currency": "Display currency",
+      "theme": "Theme id (dark|light|contrast|…)",
+      "organization": "Active tenant slug (membership). Not org.",
+      "last": "Previous tab id after a user click",
+      "trail": "Up to 4 prior tab ids, comma-separated",
+      "menu": "open when the compact drawer is open; omit when closed",
+      "project": "Selected project id",
+      "host": "Selected host id",
+      "org": "Project/collection filter — not the tenant",
+      "registry": "Domain filter under a tab (organization: clients|contacts|contracts; connectors legacy: mcp|a2a when not top-level tabs). support is retired.",
+      "tag": "Active tag filter",
+      "filter": "Free-text filter",
+      "layout": "Multi-pane window layout (cols|rows|grid|zoom)",
+      "order": "Comma-separated list of pane identifiers (A,B,C,D)",
+      "panes": "Pane-to-view URI mappings (A:shell,B:logs,C:apps)",
+      "focus": "Identifier of currently focused pane",
+      "dialog": "Active modal sheet or command palette layout (chat|classic)",
+      "q": "Active command, prompt, or search query string",
+      "user": "Raw user input text alias for query",
+      "targetPane": "Execution target pane identifier",
+      "targetEnv": "Execution host, node, or mesh target",
+      "act": "Last user or agent action telemetry trace",
+      "lastClick": "Human-readable locator of last clicked element"
+    }
+  },
+  "testql_contract": {
+    "driver": "gui_driver (playwright or product-equivalent)",
+    "required_assertions": [
+      "GUI_ASSERT_VISIBLE section toolbar",
+      "GUI_ASSERT_VISIBLE .section-view-toolbar when multi-mode",
+      "GUI_ASSERT_VISIBLE primary .section-add-button left of view-switch",
+      "View-switch contains no create/import/add/register mode",
+      "Without item_view=, viewport=tablet selects cards and viewport=pc selects table",
+      "URL writes item_view and viewport separately from view",
+      "URL writes organization (tenant) separately from org (filter)",
+      "Tab change uses push history and sets last=",
+      "viewport=mobile at 375px: no horizontal overflow, rail hidden, hamburger visible",
+      "Organization rail has no support leaf; tab=support opens tasks",
+      "Rail group summary opens data-group-overview",
+      "One footer.class=footer on public and app chrome",
+      "Infinite-scroll footer present on production collections"
+    ],
+    "example_scenario": "examples/testql/gui-standardization.testql"
+  }
+}
