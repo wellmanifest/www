@@ -2,20 +2,92 @@
   "schema": "wellmanifest.www/schema-index/v1",
   "schemas": [
     {
+      "id": "https://wellmanifest.com/anonym/v1/anonymization-envelope.schema.json",
+      "path": "anonym/v1/anonymization-envelope.schema.json",
+      "repository": "wellmanifest/anonym",
+      "revision": "dabaf581dedb65bfcdcfa3690877a6f0bf309148",
+      "sourcePath": "models/anonymization-envelope.schema.json",
+      "sha256": "82ac03b855699fc0a77710e4c0735abbb1d605bfc7bcad65f2ed831cf5cfc7d1"
+    },
+    {
+      "id": "https://wellmanifest.com/llm/v1/llm-profile.schema.json",
+      "path": "llm/v1/llm-profile.schema.json",
+      "repository": "wellmanifest/llm",
+      "revision": "6c5966f21418c07abcc84ea8bf745306753d7855",
+      "sourcePath": "models/llm-profile.schema.json",
+      "sha256": "bbe753e314079557ecc75621bc2c7126fe6c080049c957268e47d64f112f06e4"
+    },
+    {
+      "id": "https://wellmanifest.com/llm/v1/request.schema.json",
+      "path": "llm/v1/request.schema.json",
+      "repository": "wellmanifest/llm",
+      "revision": "6c5966f21418c07abcc84ea8bf745306753d7855",
+      "sourcePath": "models/request.schema.json",
+      "sha256": "1ece37fecc5593e7fac2a88dbbff5cd2165db74bcca24ebeb92649cde4bb25d9"
+    },
+    {
+      "id": "https://wellmanifest.com/llm/v1/response.schema.json",
+      "path": "llm/v1/response.schema.json",
+      "repository": "wellmanifest/llm",
+      "revision": "6c5966f21418c07abcc84ea8bf745306753d7855",
+      "sourcePath": "models/response.schema.json",
+      "sha256": "3141f8c26e079348822e6c28c7784bf368e08c057d2f7d80be010414b7ae8106"
+    },
+    {
       "id": "https://wellmanifest.com/new-project/branch-intent-reconciliation.schema.json",
       "path": "new-project/branch-intent-reconciliation.schema.json",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/branch-intent-reconciliation.schema.json",
       "sha256": "8d770fc7c81884844c3218cc1f18c11ed9c9f7851f2769e040eec676e8ea8006"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/authority-lifecycle/v1",
+      "path": "schemas/authority-lifecycle/v1",
+      "repository": "wellmanifest/authority-lifecycle",
+      "revision": "dffc6ca53871920c544f980b6a85d2357b955b89",
+      "sourcePath": "schemas/authority-lifecycle.schema.json",
+      "sha256": "920a22f362b62dd8337debc7cc30443cdf1ae605f08eb540406009c6747981c2"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/autonomy-manifest/v6",
+      "path": "schemas/autonomy-manifest/v6",
+      "repository": "wellmanifest/autonomy",
+      "revision": "18a45b774ac7b9cd0d19002d4ff7738bb41c7fc0",
+      "sourcePath": "schemas/autonomy-manifest.schema.json",
+      "sha256": "36ac5a1a258acd95af9831c20a80f438ed3e10734e9b12028937da5580202ac5"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/cache/project-cache.schema.json",
+      "path": "schemas/cache/project-cache.schema.json",
+      "repository": "wellmanifest/cache",
+      "revision": "7336398ba2c4ced7a28a4a21c48db1c51fc09aa6",
+      "sourcePath": "schema/project-cache.schema.json",
+      "sha256": "c8687e69c693a853baf5d294780068ec01abf66c7f3aad06911513e1b3d0bb91"
     },
     {
       "id": "https://wellmanifest.com/schemas/change-lease/v1",
       "path": "schemas/change-lease/v1",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "subprojects/change-lease/change-lease.schema.json",
       "sha256": "b98aae0d81c704b2a8d5bd24f30f3e84c86c0880d269a3989203cd59004c32a2"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/code-dsl/v1",
+      "path": "schemas/code-dsl/v1",
+      "repository": "wellmanifest/code-dsl",
+      "revision": "0c873f0251cc31602a2ff9d6d20cd56851037cea",
+      "sourcePath": "schemas/code-dsl.schema.json",
+      "sha256": "ff782c1f5325d330fee22ed4805955c400c0a34655e8c2fb8082393aa497bf45"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/detection-rule.schema.json",
+      "path": "schemas/detection-rule.schema.json",
+      "repository": "wellmanifest/nohardcode",
+      "revision": "a5dbb02985e34c4b239859b70fb1eda0f4e1a408",
+      "sourcePath": "schemas/detection-rule.schema.json",
+      "sha256": "3b55119df96e93330753327fd2606165c97e6b32477112dc9ffdf0a08b8c65a1"
     },
     {
       "id": "https://wellmanifest.com/schemas/dsl-commands/generate",
@@ -82,10 +154,138 @@
       "sha256": "07830b7e33a6e4d18b0fbdced7def27774f940f0b7bd5e43c1d119813418c82f"
     },
     {
+      "id": "https://wellmanifest.com/schemas/financial-dossier.schema.json",
+      "path": "schemas/financial-dossier.schema.json",
+      "repository": "wellmanifest/nl-uri-dsl-llm",
+      "revision": "ca367cca1d781103b159b6591cc2db627e2489ae",
+      "sourcePath": "schemas/financial-dossier.schema.json",
+      "sha256": "9d7d64bcf6ca3711be9f78dafa1daa95634406e48610b2058053279c03d6fb1f"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/financial-source.schema.json",
+      "path": "schemas/financial-source.schema.json",
+      "repository": "wellmanifest/nl-uri-dsl-llm",
+      "revision": "ca367cca1d781103b159b6591cc2db627e2489ae",
+      "sourcePath": "schemas/financial-source.schema.json",
+      "sha256": "85aab676608225069b45972b14defd39ab09b7a6e27cfd0082e64f7b1de04570"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/fleet-execution-receipt.schema.json",
+      "path": "schemas/fleet-execution-receipt.schema.json",
+      "repository": "wellmanifest/nl-uri-dsl-llm",
+      "revision": "ca367cca1d781103b159b6591cc2db627e2489ae",
+      "sourcePath": "schemas/fleet-execution-receipt.schema.json",
+      "sha256": "c5936e78acac9051f03d79023069cdc3a69b2eaf130b7136a6b682cb6d76c04f"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/gui-dsl/v1",
+      "path": "schemas/gui-dsl/v1",
+      "repository": "wellmanifest/gui",
+      "revision": "81ddbbb857384ff165002f676fb529a552116d9c",
+      "sourcePath": "schemas/gui-dsl.schema.json",
+      "sha256": "60061e1b9f31a85fe522b4f41ee8c8dc1b097e4cb935b301ac6b22a7a78dc34f"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/gui-page-compare/v1",
+      "path": "schemas/gui-page-compare/v1",
+      "repository": "wellmanifest/gui",
+      "revision": "81ddbbb857384ff165002f676fb529a552116d9c",
+      "sourcePath": "schemas/gui-page-compare.schema.json",
+      "sha256": "4b9d5e6daca6e24f9d1f31a36577186fe0f32f8d3d975f9c31303207a24cdd93"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/gui-page/v1",
+      "path": "schemas/gui-page/v1",
+      "repository": "wellmanifest/gui",
+      "revision": "81ddbbb857384ff165002f676fb529a552116d9c",
+      "sourcePath": "schemas/gui-page.schema.json",
+      "sha256": "b9acbb1e8b92b21285726c295ec3db13fe64dd3f1985e0bdbdf2209a25d113c7"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/gui/standard/v1",
+      "path": "schemas/gui/standard/v1",
+      "repository": "wellmanifest/gui",
+      "revision": "81ddbbb857384ff165002f676fb529a552116d9c",
+      "sourcePath": "standard/gui.standard.v1.json",
+      "sha256": "2c02b20f2b990761448fc021b8663b5b8e2ac19e50f052cf702fab133d67dec3"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/hostguard-resilience.schema.json",
+      "path": "schemas/hostguard-resilience.schema.json",
+      "repository": "wellmanifest/hostguard",
+      "revision": "2b946dc421c0583a9d031dc62ba29ae44c4b4ef0",
+      "sourcePath": "schemas/hostguard-resilience.schema.json",
+      "sha256": "ec10629ba9b8361f8cfcb52374ec835993bf8476a8d7471fd2348ffa5a6bcc3d"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/hostguard/founder-notify/v1",
+      "path": "schemas/hostguard/founder-notify/v1",
+      "repository": "wellmanifest/hostguard",
+      "revision": "2b946dc421c0583a9d031dc62ba29ae44c4b4ef0",
+      "sourcePath": "schemas/hostguard-founder-notify.schema.json",
+      "sha256": "7c34b695f147500f18f2e630d314df4cc3f9f7aa0bd90af8a1fe89a62754a095"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/hostguard/interview/v1",
+      "path": "schemas/hostguard/interview/v1",
+      "repository": "wellmanifest/hostguard",
+      "revision": "2b946dc421c0583a9d031dc62ba29ae44c4b4ef0",
+      "sourcePath": "schemas/hostguard-interview.schema.json",
+      "sha256": "af133e72ecf5b69801b86f8884398ad9627f753d31b430a563dc834a25688f6a"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/hostguard/policy/v1",
+      "path": "schemas/hostguard/policy/v1",
+      "repository": "wellmanifest/hostguard",
+      "revision": "2b946dc421c0583a9d031dc62ba29ae44c4b4ef0",
+      "sourcePath": "schemas/hostguard-policy.schema.json",
+      "sha256": "c048d11552acdc20294f07a2cecb5102483723b589fb357322303c64839513e6"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/legal-lifecycle/v1",
+      "path": "schemas/legal-lifecycle/v1",
+      "repository": "wellmanifest/legal-lifecycle",
+      "revision": "133fda7dd26cc900484df27eabaa2f477bcff444",
+      "sourcePath": "standard/legal-lifecycle.schema.json",
+      "sha256": "b42fdb1571f159806e5de3ecda6a442e515ec1f06837c6094230d1874e71fa13"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/llm-account-tool/v1",
+      "path": "schemas/llm-account-tool/v1",
+      "repository": "wellmanifest/llm-account-tool",
+      "revision": "963bbc24823f260e3be018433e4461ff9b25247d",
+      "sourcePath": "standard/llm-account-tool.schema.json",
+      "sha256": "ba495d5709fb27f472623aee2bef3b39559d30fe7e66758736e8b0009e65cbae"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/loop-manifest.schema.json",
+      "path": "schemas/loop-manifest.schema.json",
+      "repository": "wellmanifest/loop",
+      "revision": "808b04c67976d0e34addfc826baaa490bf3595c7",
+      "sourcePath": "schemas/loop-manifest.schema.json",
+      "sha256": "61364b4e724ca465341ed951175e6c177919b59c29b72d21227f5d73c39e1a3e"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/mcp-process-gateway.schema.json",
+      "path": "schemas/mcp-process-gateway.schema.json",
+      "repository": "wellmanifest/nl-uri-dsl-llm",
+      "revision": "ca367cca1d781103b159b6591cc2db627e2489ae",
+      "sourcePath": "schemas/mcp-process-gateway.schema.json",
+      "sha256": "075f3985fb91825e5d79cf9aa7b78878d4ad2695db8f26dab702fd2601f4779d"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/merge-decision/v1",
+      "path": "schemas/merge-decision/v1",
+      "repository": "wellmanifest/merge",
+      "revision": "c1c8d3dd47eaac8ea1aeca36235a201332ee29e1",
+      "sourcePath": "standard/merge-decision.schema.json",
+      "sha256": "954105d7093ac856d7fc450ce71502afab35df9c8043c049b2623bc37a119d05"
+    },
+    {
       "id": "https://wellmanifest.com/schemas/new-project-diagnostics-v2.json",
       "path": "schemas/new-project-diagnostics-v2.json",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/diagnostics.schema.json",
       "sha256": "5c28e6a54319d106c234e63e1f65933533b5bfd5cdf6509a17b28362b56f86e1"
     },
@@ -93,7 +293,7 @@
       "id": "https://wellmanifest.com/schemas/new-project-remediation-intent-v1.json",
       "path": "schemas/new-project-remediation-intent-v1.json",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/remediation-intent.schema.json",
       "sha256": "844f834775174b4c0e10f4530f5ac66f918a6f315428d3d70c884b688832d29e"
     },
@@ -101,7 +301,7 @@
       "id": "https://wellmanifest.com/schemas/new-project-ticket-allocation-receipt-v1.json",
       "path": "schemas/new-project-ticket-allocation-receipt-v1.json",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/ticket-allocation-receipt.schema.json",
       "sha256": "c1cf2107a127aa1051e8ea73faa463247fa1e571cb2722d2dbc7c60f6369383c"
     },
@@ -109,7 +309,7 @@
       "id": "https://wellmanifest.com/schemas/new-project-ticket-allocation-request-v1.json",
       "path": "schemas/new-project-ticket-allocation-request-v1.json",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/ticket-allocation-request.schema.json",
       "sha256": "4d38efa172b12411d88c824ba13210a19ecd75b84aa239961c520c3ce5aee2aa"
     },
@@ -117,7 +317,7 @@
       "id": "https://wellmanifest.com/schemas/new-project-ticket-allocation-v1.json",
       "path": "schemas/new-project-ticket-allocation-v1.json",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/ticket-allocation.schema.json",
       "sha256": "a0e92bb340ea6f6ffc1a292af1c13ab18b734c726cad8a3a28b3bf201630c6ca"
     },
@@ -125,7 +325,7 @@
       "id": "https://wellmanifest.com/schemas/new-project/adoption-bindings/v2",
       "path": "schemas/new-project/adoption-bindings/v2",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/adoption-bindings.schema.json",
       "sha256": "0fbad765ca67924b7b3340dcad09f262b62c979740a291da7dacd8e48d28241c"
     },
@@ -133,7 +333,7 @@
       "id": "https://wellmanifest.com/schemas/new-project/agent-hosts/v1",
       "path": "schemas/new-project/agent-hosts/v1",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/agent-hosts.schema.json",
       "sha256": "4cda59d458f774490bada85d1c1b86167e71268cb1a2b8c9bd5126601ddfbb0b"
     },
@@ -141,7 +341,7 @@
       "id": "https://wellmanifest.com/schemas/new-project/delivery-cycle/v1",
       "path": "schemas/new-project/delivery-cycle/v1",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/delivery-cycle.schema.json",
       "sha256": "ac7d4359e3007477df86071f40278ade24ac1e24d5a93cad7a174042a206e5d3"
     },
@@ -149,7 +349,7 @@
       "id": "https://wellmanifest.com/schemas/new-project/fleet-conformance/v1",
       "path": "schemas/new-project/fleet-conformance/v1",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/fleet-conformance.schema.json",
       "sha256": "81ad13a35a25b4170289d10536a1e6f336f4b995648de22acfd652d226dc5545"
     },
@@ -157,7 +357,7 @@
       "id": "https://wellmanifest.com/schemas/new-project/local-ci-publication/v1",
       "path": "schemas/new-project/local-ci-publication/v1",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/local-ci-publication.schema.json",
       "sha256": "8f2b7e188b53f7f58df0b942e66cbad7ec375c14ac502d61118ae6787501234d"
     },
@@ -165,7 +365,7 @@
       "id": "https://wellmanifest.com/schemas/new-project/required-checks/v1",
       "path": "schemas/new-project/required-checks/v1",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/required-checks.schema.json",
       "sha256": "70675a17bf251c4a41a4483e27d76acb7379c6eea1f61abd52177493989c9683"
     },
@@ -173,7 +373,7 @@
       "id": "https://wellmanifest.com/schemas/new-project/reusable-workflows/v1",
       "path": "schemas/new-project/reusable-workflows/v1",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/reusable-workflows.schema.json",
       "sha256": "04c82369e8dff62ae580196ea64d2f8d28c10d4b097dc337a5bf59419a6fa4a1"
     },
@@ -181,7 +381,7 @@
       "id": "https://wellmanifest.com/schemas/new-project/terminal-receipt-registry.v1.schema.json",
       "path": "schemas/new-project/terminal-receipt-registry.v1.schema.json",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/terminal-receipt-registry.schema.json",
       "sha256": "33c1fcf7f524fd9b9d72575f5eb1ad407e5e8fc6b084d57b5c123f7d39d41587"
     },
@@ -189,7 +389,7 @@
       "id": "https://wellmanifest.com/schemas/new-project/ticket-activity-override.v1.schema.json",
       "path": "schemas/new-project/ticket-activity-override.v1.schema.json",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/ticket-activity-override.schema.json",
       "sha256": "6b5bd44c712362c37dc78df60abe8679cf31f3fe7ab7908640e976f409313d6e"
     },
@@ -197,17 +397,321 @@
       "id": "https://wellmanifest.com/schemas/new-project/ticket-activity.v1.schema.json",
       "path": "schemas/new-project/ticket-activity.v1.schema.json",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/ticket-activity.schema.json",
       "sha256": "c699bf641981a30ab570d3ef2bdc33541fc0f4a0a8faff3cbd7e49efe807a235"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/nl-api-llm/api-action-result.schema.json",
+      "path": "schemas/nl-api-llm/api-action-result.schema.json",
+      "repository": "wellmanifest/nl-api-llm",
+      "revision": "0a35bf19887afbb927302db6ab3703528d8dbe22",
+      "sourcePath": "schemas/api-action-result.schema.json",
+      "sha256": "99a3363859414c98c6b01dad3fa050a5946f01604ce8f43ec102b8fa15ff1cb4"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/nl-api-llm/api-registry.schema.json",
+      "path": "schemas/nl-api-llm/api-registry.schema.json",
+      "repository": "wellmanifest/nl-api-llm",
+      "revision": "0a35bf19887afbb927302db6ab3703528d8dbe22",
+      "sourcePath": "schemas/api-registry.schema.json",
+      "sha256": "0717f48e189ce9eed952f43815156ce2bc5dcaa6760b3999608c82b95797291d"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/nl-api-llm/menu-tree.schema.json",
+      "path": "schemas/nl-api-llm/menu-tree.schema.json",
+      "repository": "wellmanifest/nl-api-llm",
+      "revision": "0a35bf19887afbb927302db6ab3703528d8dbe22",
+      "sourcePath": "schemas/menu-tree.schema.json",
+      "sha256": "81dae754dc1b0b80bf73d81b30d93f617c83b2a57cd179a949da3386b2903fe5"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/nl-api-llm/nl-api-query.schema.json",
+      "path": "schemas/nl-api-llm/nl-api-query.schema.json",
+      "repository": "wellmanifest/nl-api-llm",
+      "revision": "0a35bf19887afbb927302db6ab3703528d8dbe22",
+      "sourcePath": "schemas/nl-api-query.schema.json",
+      "sha256": "249d61c5f3ffad0a35d9d70e5102bf203da45467459322bd56fcef2a46f80f46"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/nl-uri-dsl-llm/conversational-process-snapshot.schema.json",
+      "path": "schemas/nl-uri-dsl-llm/conversational-process-snapshot.schema.json",
+      "repository": "wellmanifest/nl-uri-dsl-llm",
+      "revision": "ca367cca1d781103b159b6591cc2db627e2489ae",
+      "sourcePath": "schemas/conversational-process-snapshot.schema.json",
+      "sha256": "9e92f1bed947ee9be53a0cb2fc15c0d4f47f425df9ad7b09c6090540a19d8164"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/nohardcode-policy.schema.json",
+      "path": "schemas/nohardcode-policy.schema.json",
+      "repository": "wellmanifest/nohardcode",
+      "revision": "a5dbb02985e34c4b239859b70fb1eda0f4e1a408",
+      "sourcePath": "schemas/nohardcode-policy.schema.json",
+      "sha256": "ac51e65ed9c391441198133e98ba7adf3ce62612d053e2b3297a06129a1fb803"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/operations/v1",
+      "path": "schemas/operations/v1",
+      "repository": "wellmanifest/merge",
+      "revision": "c1c8d3dd47eaac8ea1aeca36235a201332ee29e1",
+      "sourcePath": "operations/registry.schema.json",
+      "sha256": "3e80270d5d4c96113eb961af8a164457fe374308581a3e3a6e53b97a356fff65"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/pcb/component-catalog.schema.v1.json",
+      "path": "schemas/pcb/component-catalog.schema.v1.json",
+      "repository": "wellmanifest/pcb",
+      "revision": "c98a2cd8cce864c8bff508e9adfe11416f8e7ae2",
+      "sourcePath": "schemas/component-catalog.schema.v1.json",
+      "sha256": "63e4cc34d26a4c37b2628cd0e5e8e87e6b392d76aaeadadfb0b36ee69fc5a4c1"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/pcb/component-manifest.schema.v1.json",
+      "path": "schemas/pcb/component-manifest.schema.v1.json",
+      "repository": "wellmanifest/pcb",
+      "revision": "c98a2cd8cce864c8bff508e9adfe11416f8e7ae2",
+      "sourcePath": "schemas/component-manifest.schema.v1.json",
+      "sha256": "6daae7ca8bd527adf699ba9e286177965865c9ccbe6b0bb156ba34c93ab13233"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/pcb/component-sources.schema.v1.json",
+      "path": "schemas/pcb/component-sources.schema.v1.json",
+      "repository": "wellmanifest/pcb",
+      "revision": "c98a2cd8cce864c8bff508e9adfe11416f8e7ae2",
+      "sourcePath": "schemas/component-sources.schema.v1.json",
+      "sha256": "b6114150caffc4e60952f2ef649166aa5a0b1f41212493105e5b170a522d591c"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/pcb/context.v1.json",
+      "path": "schemas/pcb/context.v1.json",
+      "repository": "wellmanifest/pcb",
+      "revision": "c98a2cd8cce864c8bff508e9adfe11416f8e7ae2",
+      "sourcePath": "schemas/pcb-context.schema.v1.json",
+      "sha256": "2eb4dccffeca96ec4428f2e14e1b0abfd35dc0f74d9b22a0f1582f07f4fedf83"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/pcb/design-intent.schema.v1.json",
+      "path": "schemas/pcb/design-intent.schema.v1.json",
+      "repository": "wellmanifest/pcb",
+      "revision": "c98a2cd8cce864c8bff508e9adfe11416f8e7ae2",
+      "sourcePath": "schemas/design-intent.schema.v1.json",
+      "sha256": "c41a77ebaca450be81afa8703f11a0bc673104259e36a09f8560ab6ea1977c36"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/pcb/style-baseline.v1.json",
+      "path": "schemas/pcb/style-baseline.v1.json",
+      "repository": "wellmanifest/pcb",
+      "revision": "c98a2cd8cce864c8bff508e9adfe11416f8e7ae2",
+      "sourcePath": "schemas/pcb-style-baseline.schema.v1.json",
+      "sha256": "826d467769b28363088ff6e5ac111a5ba21e5905ecd1bd1a3b1f1de149710c46"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/pcb/style.v1.json",
+      "path": "schemas/pcb/style.v1.json",
+      "repository": "wellmanifest/pcb",
+      "revision": "c98a2cd8cce864c8bff508e9adfe11416f8e7ae2",
+      "sourcePath": "schemas/pcb-style.schema.v1.json",
+      "sha256": "4d736102db91a7da71628d69c8259e7ab971158548b034d10879431f10b5b6fe"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/performance-plan/v1",
+      "path": "schemas/performance-plan/v1",
+      "repository": "wellmanifest/performance",
+      "revision": "381fec547fd102b8c73336fdb8522f887238fb64",
+      "sourcePath": "docs/performance-plan.schema.v1.json",
+      "sha256": "c4028b46579c0bebb717e1510331d679ce3b7a3c4801e8d6188467fb8d11674d"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/polycell/polycell-cell.schema.v1.json",
+      "path": "schemas/polycell/polycell-cell.schema.v1.json",
+      "repository": "wellmanifest/polycell",
+      "revision": "40403d7184659f37cac48edd914b1b3154425053",
+      "sourcePath": "standard/polycell-cell.schema.v1.json",
+      "sha256": "b2b199093247de979ce03e842f7514f9817868693e25a2dd7cf8a7e040613200"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/portal/control-decision/v1",
+      "path": "schemas/portal/control-decision/v1",
+      "repository": "wellmanifest/portal",
+      "revision": "f50996ab365d389c7ec5537b5083a64e0c5275ec",
+      "sourcePath": "schemas/portal-control-decision.schema.json",
+      "sha256": "2b5b1d32e783d2cbcefbff20047ec36a60d45c03b0dde0223b0708f91738c814"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/portal/control/v1",
+      "path": "schemas/portal/control/v1",
+      "repository": "wellmanifest/portal",
+      "revision": "f50996ab365d389c7ec5537b5083a64e0c5275ec",
+      "sourcePath": "schemas/portal-control.schema.json",
+      "sha256": "31880b7bb6f8c91e44513fe52c8f5243a725869865540cd6374058a299e4e6bf"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/portal/ecosystem-menu/v1",
+      "path": "schemas/portal/ecosystem-menu/v1",
+      "repository": "wellmanifest/portal",
+      "revision": "f50996ab365d389c7ec5537b5083a64e0c5275ec",
+      "sourcePath": "schemas/portal-ecosystem-menu.schema.json",
+      "sha256": "54bee56754505238f99e2a7a950ef47a56a826079c31bc7fd41edac8f3111309"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/portal/menu/v1",
+      "path": "schemas/portal/menu/v1",
+      "repository": "wellmanifest/portal",
+      "revision": "f50996ab365d389c7ec5537b5083a64e0c5275ec",
+      "sourcePath": "schemas/portal-menu.schema.json",
+      "sha256": "d2efd125c0787386f0cd428c1339802f7a9f35330191f3e96f6f0d31cef85f13"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/portal/policy/v1",
+      "path": "schemas/portal/policy/v1",
+      "repository": "wellmanifest/portal",
+      "revision": "f50996ab365d389c7ec5537b5083a64e0c5275ec",
+      "sourcePath": "schemas/portal-policy.schema.json",
+      "sha256": "47a5ebcdedf58363ecae2f604f67abe76ac50eac7be3a078b6fccf749892d092"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/portal/report/v1",
+      "path": "schemas/portal/report/v1",
+      "repository": "wellmanifest/portal",
+      "revision": "f50996ab365d389c7ec5537b5083a64e0c5275ec",
+      "sourcePath": "schemas/portal-report.schema.json",
+      "sha256": "fce950fc5bb5a220cdce086f67da1c5f6dc6e1b32abde0aa79e9466481889eec"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/priority-evaluation-attestation/v1",
+      "path": "schemas/priority-evaluation-attestation/v1",
+      "repository": "wellmanifest/priority",
+      "revision": "8c57cde8c07f298f2a78e89a8112f54fce6c722b",
+      "sourcePath": "schemas/evaluation-attestation.schema.json",
+      "sha256": "f717f5022cca24927a6cd26caad57c28a88084a042eb9eb97a713a81dea31864"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/priority-evaluation-context/v1",
+      "path": "schemas/priority-evaluation-context/v1",
+      "repository": "wellmanifest/priority",
+      "revision": "8c57cde8c07f298f2a78e89a8112f54fce6c722b",
+      "sourcePath": "schemas/evaluation-context.schema.json",
+      "sha256": "d946d6ab81183c32892bfb706f168a7dbe91670e2374f3341a6e518c87c8b966"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/priority-ranking/v1",
+      "path": "schemas/priority-ranking/v1",
+      "repository": "wellmanifest/priority",
+      "revision": "8c57cde8c07f298f2a78e89a8112f54fce6c722b",
+      "sourcePath": "schemas/ranking.schema.json",
+      "sha256": "4769bc4c38df67d8502f11f212a58dbf54620515a2d9edef6e27f7985a005afc"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/priority-ranking/v2",
+      "path": "schemas/priority-ranking/v2",
+      "repository": "wellmanifest/priority",
+      "revision": "8c57cde8c07f298f2a78e89a8112f54fce6c722b",
+      "sourcePath": "schemas/ranking-v2.schema.json",
+      "sha256": "1d70d31e623e2e753cd946df706d23136615591703232eee1ba3c657012abbe0"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/priority-readings-composition/v1",
+      "path": "schemas/priority-readings-composition/v1",
+      "repository": "wellmanifest/priority",
+      "revision": "8c57cde8c07f298f2a78e89a8112f54fce6c722b",
+      "sourcePath": "schemas/readings-composition.schema.json",
+      "sha256": "5e2342ddc5d6cf9de65b94f624d44a3db2ed79b3999bc837948860d6f8d80ef3"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/priority-readings/v1",
+      "path": "schemas/priority-readings/v1",
+      "repository": "wellmanifest/priority",
+      "revision": "8c57cde8c07f298f2a78e89a8112f54fce6c722b",
+      "sourcePath": "schemas/readings.schema.json",
+      "sha256": "a9a48968f903531ba5a66e565c8c7786c7873026c44565ddfb0a34daa4091624"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/priority/v1",
+      "path": "schemas/priority/v1",
+      "repository": "wellmanifest/priority",
+      "revision": "8c57cde8c07f298f2a78e89a8112f54fce6c722b",
+      "sourcePath": "schemas/priority.schema.json",
+      "sha256": "574e3978724168ed3f6c309afdab5cf6d688a7d7c5b9d7edb1b009306920ad2f"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/process-exchange-v1.json",
+      "path": "schemas/process-exchange-v1.json",
+      "repository": "wellmanifest/data-plane",
+      "revision": "fd62322a23c3ee2ae29c6ed878563b18d1316ccb",
+      "sourcePath": "reference/process-exchange.schema.json",
+      "sha256": "61521953c224d57c28f24e02d7f3871d5a4ed852019de9fd03cbb5ff37170b9e"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/product-lifecycle/v1",
+      "path": "schemas/product-lifecycle/v1",
+      "repository": "wellmanifest/product-lifecycle",
+      "revision": "89fc5abe5ccea19313fa65c392f41d0f06b1ebe0",
+      "sourcePath": "standard/product-lifecycle.schema.json",
+      "sha256": "16919f7e071cae968cc0dfc87aae154ee7e2a29dee943c9901217c72c0208752"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/project-ssot/evidence-index/v1",
+      "path": "schemas/project-ssot/evidence-index/v1",
+      "repository": "wellmanifest/project-ssot",
+      "revision": "fb5c7c465f6ab9bbaf9b130475deee93e277e27c",
+      "sourcePath": "schemas/project-ssot-evidence-index.schema.json",
+      "sha256": "d8edb2ecd2269022e4652e8cb87ee481d3d5eee41ae2bb375d0dae7f8ffac4ec"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/project-ssot/interview/v1",
+      "path": "schemas/project-ssot/interview/v1",
+      "repository": "wellmanifest/project-ssot",
+      "revision": "fb5c7c465f6ab9bbaf9b130475deee93e277e27c",
+      "sourcePath": "schemas/project-ssot-interview.schema.json",
+      "sha256": "1aae1a842cdf4126adbfdd62ae283e0fa19b686481baf0b42e6317a23d03601f"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/project-ssot/v2",
+      "path": "schemas/project-ssot/v2",
+      "repository": "wellmanifest/project-ssot",
+      "revision": "fb5c7c465f6ab9bbaf9b130475deee93e277e27c",
+      "sourcePath": "schemas/project-ssot.schema.json",
+      "sha256": "b29839363dca3321147ae624183a304da93b22222b2bcc6cf09a2164b33d1c51"
     },
     {
       "id": "https://wellmanifest.com/schemas/protected-local-publication/v1",
       "path": "schemas/protected-local-publication/v1",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/protected-local-publication.schema.json",
       "sha256": "230e95c7433fe372063909932e186b1247c38a40b50545f7e1d1d43af5cf9c2e"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/repair-lifecycle/v1",
+      "path": "schemas/repair-lifecycle/v1",
+      "repository": "wellmanifest/repair-lifecycle",
+      "revision": "055cf08d44423f6b57fce99aa2389105c4b27bca",
+      "sourcePath": "schemas/repair-lifecycle.schema.json",
+      "sha256": "bd62b4e34ec17373a9de5328f154abb777d6e3214da4f18769d4783d727543dd"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/report-acceptance/v1",
+      "path": "schemas/report-acceptance/v1",
+      "repository": "wellmanifest/report",
+      "revision": "2b6268fcefba3d48a178c025d71b98397a4bd8d2",
+      "sourcePath": "models/acceptance.schema.json",
+      "sha256": "b7e23049e41e84de9128c79e773943db39b3332b8e57f3e886a2d117178dc9b1"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/report-manifest/v1",
+      "path": "schemas/report-manifest/v1",
+      "repository": "wellmanifest/report",
+      "revision": "2b6268fcefba3d48a178c025d71b98397a4bd8d2",
+      "sourcePath": "models/report-manifest.schema.json",
+      "sha256": "fc9d225b5e8641f2428cc2d6d2b9c9be755323b65babb1fa34f043d33982bf34"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/sch/style.v1.json",
+      "path": "schemas/sch/style.v1.json",
+      "repository": "wellmanifest/sch",
+      "revision": "df95f7cdc852fad0dcf54dfec072553329ba6442",
+      "sourcePath": "schemas/sch-style.schema.v1.json",
+      "sha256": "0e1f308c62d4c1a6843362d27745a561c897a381459d8c109dcf7125acf57da1"
     },
     {
       "id": "https://wellmanifest.com/schemas/semver/bump-policy/v1",
@@ -244,16 +748,56 @@
     {
       "id": "https://wellmanifest.com/schemas/session-recovery/v1",
       "path": "schemas/session-recovery/v1",
-      "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
-      "sourcePath": "subprojects/session-recovery/session-recovery.schema.json",
+      "repository": "wellmanifest/session-recovery",
+      "revision": "0378dfdee1e430134ca5e7f009e7a3feeb6d825a",
+      "sourcePath": "standard/session-recovery.schema.json",
       "sha256": "e69995ca487d1cb1e8d3c64d1b05fc3e305fc62d0ea2321a335012089fe0f709"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/sorust/php-component/v1",
+      "path": "schemas/sorust/php-component/v1",
+      "repository": "wellmanifest/sorust",
+      "revision": "e562b953fa41cb80d67450a31bf4bf7382633093",
+      "sourcePath": "docs/schemas/sorust.php-component.v1.schema.json",
+      "sha256": "146cd375ea76ced3bb581bbfad52f71e8fbc885d6e38743e595b57dcdce3479f"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/split-plan/v1",
+      "path": "schemas/split-plan/v1",
+      "repository": "wellmanifest/ticket-lifecycle",
+      "revision": "67c61d3d9e7d9f80a8137dfbf60209cef5dd53bd",
+      "sourcePath": "standard/split-plan.schema.json",
+      "sha256": "55fab2cfde52c2e21d1aa76769213d3981e15b4c7026760bba7380cca02a5bb6"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/ssot/decision/v1",
+      "path": "schemas/ssot/decision/v1",
+      "repository": "wellmanifest/ssot",
+      "revision": "ef7a69e8a89b63b1e7c037a525d1a1a2e8f41e9e",
+      "sourcePath": "schemas/ssot-decision.schema.json",
+      "sha256": "d7d7fd8813c26b68925c273a2ee2b8a85db8d6467652ad0acb85395eb5a53d39"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/ssot/interview/v1",
+      "path": "schemas/ssot/interview/v1",
+      "repository": "wellmanifest/ssot",
+      "revision": "ef7a69e8a89b63b1e7c037a525d1a1a2e8f41e9e",
+      "sourcePath": "schemas/ssot-interview.schema.json",
+      "sha256": "600534e0c55debb87d9eb998f25fdfb848d83eeee053d27bc6b0fd52dd32afc2"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/ssot/standards-lock/v1",
+      "path": "schemas/ssot/standards-lock/v1",
+      "repository": "wellmanifest/ssot",
+      "revision": "ef7a69e8a89b63b1e7c037a525d1a1a2e8f41e9e",
+      "sourcePath": "schemas/ssot-standards-lock.schema.json",
+      "sha256": "020a0ab1ead0c1924a58805f03dece37301b36c34c2e1ffbcab21d1ca3a76838"
     },
     {
       "id": "https://wellmanifest.com/schemas/standard-adoption-plan.v1.schema.json",
       "path": "schemas/standard-adoption-plan.v1.schema.json",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/standard-adoption-plan.schema.json",
       "sha256": "4829ea370409f921eefe2624b40eb7157047e1ac27867a854c498cbf5de2b615"
     },
@@ -261,7 +805,7 @@
       "id": "https://wellmanifest.com/schemas/standard-adoption/v1",
       "path": "schemas/standard-adoption/v1",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/standard-adoption.schema.json",
       "sha256": "c1aa529f4bca71322253754ecd9f0e4db42163ce8d94cd1385bd3e5057153309"
     },
@@ -269,17 +813,169 @@
       "id": "https://wellmanifest.com/schemas/standard-propagation-request.schema.json",
       "path": "schemas/standard-propagation-request.schema.json",
       "repository": "wellmanifest/new-project",
-      "revision": "0f596dab5b78824bc9bfe2fa43b1b55d52939913",
+      "revision": "81e65790a84a573b0fb89dd1eae3b8e0b1ca8ad6",
       "sourcePath": "governance/standard-propagation-request.schema.json",
       "sha256": "25b189eb11402137afc67d5a53c426a6b91e083dfa0ca03e720b0bbeebe33beb"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/streamline/profile/v1",
+      "path": "schemas/streamline/profile/v1",
+      "repository": "wellmanifest/streamline",
+      "revision": "85d6ca6cf174f082dc6ba886f2901ec9dd4e1457",
+      "sourcePath": "schemas/streamline-profile.schema.v1.json",
+      "sha256": "2d5ea3c9284ef27769bc9d07c8fe60cb988f920b82349038212074d29633439f"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/subactor-communication/delegation-envelope.schema.v1.json",
+      "path": "schemas/subactor-communication/delegation-envelope.schema.v1.json",
+      "repository": "wellmanifest/how-to-use-subactor",
+      "revision": "388ff44d73a731cdf2f94ef7b91e36411ca63196",
+      "sourcePath": "docs/communication/delegation-envelope.schema.v1.json",
+      "sha256": "8723a8fbfbfebf7ca8daec8324c44ea8863082a703848e9d2e434bfe2503edc0"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/subactor-communication/mcp-tool-contract.schema.v1.json",
+      "path": "schemas/subactor-communication/mcp-tool-contract.schema.v1.json",
+      "repository": "wellmanifest/how-to-use-subactor",
+      "revision": "388ff44d73a731cdf2f94ef7b91e36411ca63196",
+      "sourcePath": "docs/communication/mcp-tool-contract.schema.v1.json",
+      "sha256": "bf785787c059e55a1be91b4126fd15ea1127e4c1eb18ae6ecb0e2f4f8c81a772"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/subactor-communication/runtime-event.schema.v1.json",
+      "path": "schemas/subactor-communication/runtime-event.schema.v1.json",
+      "repository": "wellmanifest/how-to-use-subactor",
+      "revision": "388ff44d73a731cdf2f94ef7b91e36411ca63196",
+      "sourcePath": "docs/communication/runtime-event.schema.v1.json",
+      "sha256": "ab9a44ec064d67aeffd5d8ec2ab4f76276d499857694fdb84f3042a49ef16a43"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/subactor-communication/runtime-event.schema.v2.json",
+      "path": "schemas/subactor-communication/runtime-event.schema.v2.json",
+      "repository": "wellmanifest/how-to-use-subactor",
+      "revision": "388ff44d73a731cdf2f94ef7b91e36411ca63196",
+      "sourcePath": "docs/communication/runtime-event.schema.v2.json",
+      "sha256": "cd7193fe36e1721bc4bdb276532921d0f0e0bb67aba4db6427a8e330dbf6b052"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/subactor-usage/interface-profile.v1.json",
+      "path": "schemas/subactor-usage/interface-profile.v1.json",
+      "repository": "wellmanifest/how-to-use-subactor",
+      "revision": "388ff44d73a731cdf2f94ef7b91e36411ca63196",
+      "sourcePath": "docs/standard/interface-profile.schema.v1.json",
+      "sha256": "1c2e1ed42b3eb0c4070235078441844f85b3d0e490ba969be23e66331264dbad"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/subactor-usage/manifest.v1.json",
+      "path": "schemas/subactor-usage/manifest.v1.json",
+      "repository": "wellmanifest/how-to-use-subactor",
+      "revision": "388ff44d73a731cdf2f94ef7b91e36411ca63196",
+      "sourcePath": "docs/standard/manifest.schema.v1.json",
+      "sha256": "2ae163f352420a762a4b0b98e0ee4350a0647ca0a37502d1720f18656642802a"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/subactor-usage/project-profile.v1.json",
+      "path": "schemas/subactor-usage/project-profile.v1.json",
+      "repository": "wellmanifest/how-to-use-subactor",
+      "revision": "388ff44d73a731cdf2f94ef7b91e36411ca63196",
+      "sourcePath": "docs/standard/project-profile.schema.v1.json",
+      "sha256": "ad43b4b7ec555ff6ce59366664441432caa8df7f0c69dc112613c21a1883572f"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/system-one-decision.schema.json",
+      "path": "schemas/system-one-decision.schema.json",
+      "repository": "wellmanifest/nl-uri-dsl-llm",
+      "revision": "ca367cca1d781103b159b6591cc2db627e2489ae",
+      "sourcePath": "schemas/system-one-decision.schema.json",
+      "sha256": "5edc4248b9e3c681726626e871a2342fa5e5887f2764f9e87c9aea20485395cb"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/test-poa/v1.json",
+      "path": "schemas/test-poa/v1.json",
+      "repository": "wellmanifest/test-poa",
+      "revision": "a44de1ab3858c6be49c9ffd697eedf1530bc0f0d",
+      "sourcePath": "standard/test-poa.schema.v1.json",
+      "sha256": "260e616aaaea14769cb9991c2053182eaf925fd6a01a572b5ff3c2c1a8dd3ce4"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/ticket-execution-lease/v1",
+      "path": "schemas/ticket-execution-lease/v1",
+      "repository": "wellmanifest/ticket-lifecycle",
+      "revision": "67c61d3d9e7d9f80a8137dfbf60209cef5dd53bd",
+      "sourcePath": "standard/ticket-execution-lease.schema.json",
+      "sha256": "b9f9e616942ea31b318e4a5f83ae365a298239c5c2be9967f09a0605ffb2e662"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/triz-case.schema.json",
+      "path": "schemas/triz-case.schema.json",
+      "repository": "wellmanifest/triz",
+      "revision": "af687071bfb724353f11b04993a8886229057b01",
+      "sourcePath": "schemas/triz-case.schema.json",
+      "sha256": "137b90b3d73741c5d992d67e48a416be44c52b2821e78d26ef7759f3d4b408c6"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/triz-catalog.schema.json",
+      "path": "schemas/triz-catalog.schema.json",
+      "repository": "wellmanifest/triz",
+      "revision": "af687071bfb724353f11b04993a8886229057b01",
+      "sourcePath": "schemas/triz-catalog.schema.json",
+      "sha256": "ab271a5722ab4980757506ce550e032aabaaaec333dd7fd10ef49bd7f40c70fc"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/triz-matrix.schema.json",
+      "path": "schemas/triz-matrix.schema.json",
+      "repository": "wellmanifest/triz",
+      "revision": "af687071bfb724353f11b04993a8886229057b01",
+      "sourcePath": "schemas/triz-matrix.schema.json",
+      "sha256": "df42cc28187fe41ab1851b856ee20929f70619810bd5a8dcd23d9b300b6d96c9"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/twin-lifecycle/v1",
+      "path": "schemas/twin-lifecycle/v1",
+      "repository": "wellmanifest/twin-lifecycle",
+      "revision": "fd80810189f965f10aca6ce45937b639c76b1044",
+      "sourcePath": "standard/twin-lifecycle.schema.json",
+      "sha256": "d68f66c596166805f19350d34bf090f033fb3cf1f9938f0422e5d951792bb708"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/validation-attestation/v1",
+      "path": "schemas/validation-attestation/v1",
+      "repository": "wellmanifest/validation-attestation",
+      "revision": "55639f764353ade86c5a6e387bf54e49ccf6f16a",
+      "sourcePath": "schemas/validation-attestation.schema.json",
+      "sha256": "38a8e2c3609849bd05a79f99f42e9e27e41592b31d04c5eb5e9b85669a991d50"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/webpage/llm-judgment/v1",
+      "path": "schemas/webpage/llm-judgment/v1",
+      "repository": "wellmanifest/webpage",
+      "revision": "701f931ab3ff8a76dee18d353fe2271e6dbf7936",
+      "sourcePath": "schemas/webpage-llm-judgment.schema.json",
+      "sha256": "31864fc8d94786b2ad636496d30398a5dddd6e357b2783ed1d654366649d05d2"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/webpage/site-audit/v1",
+      "path": "schemas/webpage/site-audit/v1",
+      "repository": "wellmanifest/webpage",
+      "revision": "701f931ab3ff8a76dee18d353fe2271e6dbf7936",
+      "sourcePath": "schemas/webpage-site-audit.schema.json",
+      "sha256": "61363b461ba2d2afcc2dd6a123c14a27c88ab6b33982ccc9ce05c464f352ce8e"
+    },
+    {
+      "id": "https://wellmanifest.com/schemas/webpage/standard/v1",
+      "path": "schemas/webpage/standard/v1",
+      "repository": "wellmanifest/webpage",
+      "revision": "701f931ab3ff8a76dee18d353fe2271e6dbf7936",
+      "sourcePath": "standard/webpage.standard.v1.json",
+      "sha256": "0c8afa259c9fee7ca725c9eacf91a921f0f1277f4afe36f94a6791757fbb495e"
     },
     {
       "id": "https://wellmanifest.com/uriprocess/package.schema.v1.json",
       "path": "uriprocess/package.schema.v1.json",
       "repository": "wellmanifest/uriprocess",
-      "revision": "fa61de6128bdcb82d8e691fa2a5930e89358eeb5",
+      "revision": "aa996357c01876f7c0be95018a0289c3c29efada",
       "sourcePath": "schemas/package.schema.json",
-      "sha256": "18613428f264ca6c09b72605f20e506f93d0d0e5947008f7fdfbf9c8288a1356"
+      "sha256": "dd1a4fec1caea50d25e5f52b1352ee835259d6b95f1da02e774a55cf5dc486d0"
     }
   ]
 }

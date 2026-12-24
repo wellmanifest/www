@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.com/schemas/portal/ecosystem-menu/v1",
+  "title": "Wellmanifest ecosystem menu",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "items"
+  ],
+  "properties": {
+    "schema": {
+      "const": "wellmanifest.portal/ecosystem-menu/v1"
+    },
+    "orientation": {
+      "enum": [
+        "top",
+        "left",
+        "auto"
+      ]
+    },
+    "labels": {
+      "enum": [
+        "visible",
+        "hidden",
+        "auto"
+      ]
+    },
+    "persistence": {
+      "enum": [
+        "localStorage",
+        "url",
+        "none"
+      ]
+    },
+    "responsive": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "breakpointPx": {
+          "type": "integer",
+          "minimum": 320
+        },
+        "mobileOrientation": {
+          "enum": [
+            "top",
+            "left"
+          ]
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ariaLabels": {
+          "const": true
+        },
+        "keyboard": {
+          "const": true
+        },
+        "reducedMotion": {
+          "type": "boolean"
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "href"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "href": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "icon": {
+            "type": "string",
+            "minLength": 1
+          },
+          "current": {
+            "type": "boolean"
+          },
+          "iconPath": {
+            "type": "string",
+            "pattern": "^[MmLlHhVvCcSsQqTtAaZz0-9.,\\s-]+$"
+          }
+        }
+      }
+    },
+    "csp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scriptSource": {
+          "enum": [
+            "self",
+            "nonce",
+            "cdn"
+          ]
+        },
+        "styleNonce": {
+          "type": "boolean"
+        },
+        "requiresSameOrigin": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

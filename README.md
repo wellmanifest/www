@@ -23,7 +23,7 @@ php -S 127.0.0.1:8099 -t .
 
 ## Published schemas
 
-The site serves the JSON Schemas of `dsl`, `new-project`, `semver` and `uriprocess`
+The site serves the JSON Schemas of the repositories listed in `tools/sync_schemas.py`
 at the address in their `$id`, for example
 `https://wellmanifest.com/schemas/dsl-manifest/v1`. `schemas/index.json` records the
 repository, revision, path and SHA-256 of each copy.

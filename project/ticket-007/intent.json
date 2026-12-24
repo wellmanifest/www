@@ -1,0 +1,30 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-007",
+  "summary": "Publish the remaining JSON Schemas at their wellmanifest.com addresses",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-007/**",
+    "schemas/**",
+    "new-project/**",
+    "uriprocess/**",
+    "llm/**",
+    "anonym/**",
+    "tools/sync_schemas.py",
+    "tests/schema_publication_test.py",
+    "README.md",
+    "docs/ADOPT.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}

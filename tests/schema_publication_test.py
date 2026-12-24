@@ -29,7 +29,7 @@ class SchemaPublicationTest(unittest.TestCase):
         own = {"schemas/index.json", "schemas/page.home.json", "schemas/.htaccess"}
         present = {
             path.relative_to(ROOT).as_posix()
-            for folder in ("schemas", "new-project", "uriprocess")
+            for folder in sync_schemas.FOLDERS
             for path in (ROOT / folder).rglob("*") if path.is_file()
         }
         self.assertEqual(present - own, listed)

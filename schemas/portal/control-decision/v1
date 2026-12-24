@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.com/schemas/portal/control-decision/v1",
+  "title": "Wellmanifest portal control decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "decision",
+    "reason"
+  ],
+  "properties": {
+    "schema": {
+      "const": "wellmanifest.portal/control-decision/v1"
+    },
+    "decision": {
+      "enum": [
+        "allow",
+        "deny"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "receipt": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "target": {
+      "type": "object"
+    }
+  }
+}

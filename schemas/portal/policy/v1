@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.com/schemas/portal/policy/v1",
+  "title": "Wellmanifest portal policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "version", "purpose", "observation", "embedding", "control", "reporting", "forbid"],
+  "properties": {
+    "schema": {"const": "wellmanifest.portal/policy/v1"},
+    "id": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "purpose": {"type": "string", "minLength": 1},
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sources", "intervalSeconds", "menu"],
+      "properties": {
+        "sources": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["proc", "socket", "http", "registry"]}},
+        "intervalSeconds": {"type": "integer", "minimum": 5},
+        "menu": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["readOnly", "cors", "payloadSchema"],
+          "properties": {
+            "readOnly": {"const": true},
+            "cors": {"enum": ["none", "read-only"]},
+            "payloadSchema": {"const": "wellmanifest.portal/menu/v1"}
+          }
+        }
+      }
+    },
+    "embedding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assetSource", "noSecrets"],
+      "properties": {
+        "assetSource": {"enum": ["hub", "package", "cdn"]},
+        "noSecrets": {"const": true},
+        "csp": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scriptSrc": {"type": "boolean"},
+            "connectSrc": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["defaultAction", "confirmation", "scopes", "grantCapability"],
+      "properties": {
+        "defaultAction": {"const": "deny"},
+        "confirmation": {"const": "explicit"},
+        "scopes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["loopback", "token"]}},
+        "grantCapability": {"const": "capability://portal/control/v1"},
+        "allowUnits": {"type": "array", "items": {"type": "string", "pattern": "^[A-Za-z0-9_.@:-]+$"}},
+        "cron": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "userCrontab": {"type": "boolean"},
+            "managedFile": {"type": "string", "pattern": "^/etc/cron\\.d/[A-Za-z0-9_.-]+$"}
+          }
+        }
+      }
+    },
+    "reporting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["standard", "required"],
+      "properties": {
+        "standard": {"const": "wellmanifest/report"},
+        "required": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["observations", "proposals", "grants", "executions", "receipts"]}}
+      }
+    },
+    "forbid": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+  }
+}
