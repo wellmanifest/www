@@ -26,3 +26,6 @@ jobs:
 
       - name: Export fixture and validate framework data
         run: python3 tests/framework_data_test.py -v
+
+      - name: Check the published schemas
+        run: python3 -B tests/schema_publication_test.py -v

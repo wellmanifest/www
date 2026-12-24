@@ -20,3 +20,17 @@ php -S 127.0.0.1:8099 -t .
 - `/` — hub
 - `/sitemap.xml`, `/robots.txt` — webpage adopt (static)
 - `/?org=wellmanifest` — org selector
+
+## Published schemas
+
+The site serves the JSON Schemas of `dsl`, `new-project`, `semver` and `uriprocess`
+at the address in their `$id`, for example
+`https://wellmanifest.com/schemas/dsl-manifest/v1`. `schemas/index.json` records the
+repository, revision, path and SHA-256 of each copy.
+
+Change a schema in its own repository, then refresh the copies here:
+
+```bash
+python3 tools/sync_schemas.py --update --source-root ..
+python3 tests/schema_publication_test.py
+```
