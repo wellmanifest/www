@@ -1,0 +1,4 @@
+# Addresses such as /schemas/dsl-manifest/v1 have no file extension.
+<FilesMatch "^[^.]+$">
+    ForceType application/schema+json
+</FilesMatch>

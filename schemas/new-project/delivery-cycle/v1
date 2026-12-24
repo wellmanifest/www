@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.com/schemas/new-project/delivery-cycle/v1",
+  "title": "Pull request delivery cycle budget",
+  "description": "Time budget from opening a pull request to its merge. An adopter may commit its own .governance/delivery-cycle.json; without one the hub default applies. The budget is a measurement target: it never grants a merge, skips a required check or permits deleting a test.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "targetSeconds", "verificationContext", "stageBudgets", "testBudget"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema": {"const": "new-project.delivery-cycle/v1"},
+    "targetSeconds": {"type": "integer", "minimum": 1, "description": "Opened to merged."},
+    "verificationContext": {"type": "string", "pattern": "\\S", "description": "Commit status that marks the start and end of verification."},
+    "stageBudgets": {
+      "type": "object",
+      "description": "Seconds per stage. Their sum must not exceed targetSeconds; wellman checks this.",
+      "additionalProperties": false,
+      "required": ["rework", "admission", "verification", "publication"],
+      "properties": {
+        "rework": {"type": "integer", "minimum": 0, "description": "New commits after opening and repeated runs."},
+        "admission": {"type": "integer", "minimum": 0, "description": "Last commit to the first status."},
+        "verification": {"type": "integer", "minimum": 0, "description": "Start of the passing run to the green status, including the CI queue."},
+        "publication": {"type": "integer", "minimum": 0, "description": "Green status to the merge."}
+      }
+    },
+    "testBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seconds", "enforcement"],
+      "properties": {
+        "seconds": {"type": "integer", "minimum": 1, "description": "Wall time of the test command in CI."},
+        "enforcement": {"enum": ["report", "enforce"], "description": "enforce fails a passing but slow test command."}
+      }
+    }
+  }
+}
