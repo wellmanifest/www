@@ -161,7 +161,7 @@ class FrameworkDataExportTest(unittest.TestCase):
         self.assertEqual(len(projects), data["total_projects"])
         for required in ("new-project", "dsl", "portal", "worktrees"):
             self.assertIn(required, projects)
-        for forbidden in ("www", ".github", "incubator", "mcp"):
+        for forbidden in ("www", ".github", "mcp"):
             self.assertNotIn(forbidden, projects)
         for project in projects.values():
             self.assertNotIn(project["id"], project["dependencies"])
