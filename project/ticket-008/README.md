@@ -7,14 +7,17 @@ names no environment. The step is not needed: GitHub Pages is set to build from 
 and each export commit already starts that build. Remove the unused steps so a red run means that the
 export itself failed.
 
-The data test also fails on `main` since the export of 2026-12-25: it expects `incubator` to be private,
-but that repository is public now, so the exporter lists it. Remove that name from the test. The owner approved this change on 2026-12-26.
+The data test also fails on `main` since the export of 2026-12-25: it expects `incubator` and `mcp`
+to be private, but both are public now, so the exporter lists them. Remove the two names from the test.
+
+The owner approved the workflow change on 2026-12-26. The test correction was added while preparing it,
+because every pull request here fails without it.
 
 ## Acceptance criteria
 
 - [x] AC-01: The workflow exports the page and pushes it, and does not deploy a second time.
 - [x] AC-02: The workflow no longer holds the `pages` and `id-token` write permissions.
-- [x] AC-03: The data test accepts the public `incubator`; private repositories stay excluded by the
+- [x] AC-03: The data test accepts the public `incubator` and `mcp`; private repositories stay excluded by the
   exporter, which the fixture test covers.
 - [ ] AC-04: After the merge the workflow run on `main` is green and the site shows the pushed export.
 
