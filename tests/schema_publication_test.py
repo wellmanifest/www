@@ -26,7 +26,7 @@ class SchemaPublicationTest(unittest.TestCase):
 
     def test_every_published_file_is_in_the_index(self):
         listed = {entry["path"] for entry in sync_schemas.load_index()}
-        own = {"schemas/index.json", "schemas/page.home.json", "schemas/.htaccess"}
+        own = {"schemas/index.json", "schemas/page.home.json", "schemas/.htaccess", "oql/.htaccess"}
         present = {
             path.relative_to(ROOT).as_posix()
             for folder in sync_schemas.FOLDERS

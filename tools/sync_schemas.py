@@ -24,16 +24,16 @@ HOST = "https://wellmanifest.com/"
 # `new-project` is last because it vendors schemas of other repositories. `wellman` only
 # bundles copies that can lag behind their owner, so it is not listed.
 REPOSITORIES = (
-    "anonym", "authority-lifecycle", "autonomy", "cache", "code-dsl", "data-plane", "dsl",
-    "gui", "hostguard", "how-to-use-subactor", "legal-lifecycle", "llm", "llm-account-tool",
-    "loop", "merge", "nl-api-llm", "nl-uri-dsl-llm", "nohardcode", "pcb", "performance",
+    "anonym", "atlas-agent", "authority-lifecycle", "autonomy", "cache", "code-dsl",
+    "complementarity", "conversation-atlas", "data-plane", "dsl", "gui", "hostguard", "how-to-use-subactor", "legal-lifecycle", "llm", "llm-account-tool",
+    "loop", "merge", "nl-api-llm", "nl-uri-dsl-llm", "nohardcode", "oql", "pcb", "performance",
     "polycell", "portal", "priority", "product-lifecycle", "project-ssot", "repair-lifecycle",
     "report", "sch", "semver", "session-recovery", "sorust", "ssot", "streamline", "test-poa",
     "ticket-lifecycle", "triz", "twin-lifecycle", "uriprocess", "validation-attestation",
     "webpage", "new-project",
 )
 # Top-level folders that hold nothing but published schemas (`schemas` also has site files).
-FOLDERS = ("schemas", "new-project", "uriprocess", "llm", "anonym")
+FOLDERS = ("schemas", "new-project", "uriprocess", "llm", "anonym", "oql")
 # Installed governance files and bundled copies are published from their owner.
 COPIES = re.compile(r"(^|/)(\.governance|_bundled)/")
 ROUTE = re.compile(rf"({'|'.join(FOLDERS)})(/[A-Za-z0-9][A-Za-z0-9._-]*)+")
