@@ -1,5 +1,7 @@
 # Ticket 009: Publish the schemas of four newer repositories
 
+- **Status**: DONE
+
 ## Goal
 
 Schemas of `atlas-agent`, `complementarity`, `conversation-atlas` and `oql` name an address on `wellmanifest.com` that

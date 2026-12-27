@@ -1,5 +1,7 @@
 # Ticket 008: Remove the duplicate Pages deployment
 
+- **Status**: DONE
+
 ## Goal
 
 The daily export workflow fails on every run at its last step, `actions/deploy-pages`, because the job

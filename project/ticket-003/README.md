@@ -1,5 +1,7 @@
 # Ticket 003: Validate site data and keep the public hub public
 
+- **Status**: DONE
+
 ## Goal
 
 Add PR validation for the framework export and fix the public hub so private

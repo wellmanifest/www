@@ -1,5 +1,7 @@
 # Ticket 007: Publish the remaining JSON Schemas at their addresses
 
+- **Status**: DONE
+
 ## Goal
 
 Ticket 006 published the schemas of four repositories. After the move from `wellmanifest.dev`
