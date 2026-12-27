@@ -1,5 +1,7 @@
 # Ticket 002: Refresh framework data on www.wellmanifest.com
 
+- **Status**: DONE
+
 ## Goal
 
 The live hub rendered only the `docs` and `schemas` directories of the www

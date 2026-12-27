@@ -1,5 +1,7 @@
 # Ticket 006: Publish JSON Schemas at their addresses
 
+- **Status**: DONE
+
 ## Goal
 
 Schemas name `https://wellmanifest.com/schemas/...` in `$id`, but the site answers 404.
